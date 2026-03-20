@@ -17,6 +17,7 @@ import argparse
 import os
 import subprocess
 import sys
+import time
 
 import requests
 from dotenv import load_dotenv
@@ -26,24 +27,9 @@ E_EXIT_FAIL = 1
 E_SCAN_DIRS = ["src", "tests"]
 E_SKIP_DIRS = {".venv", "venv", "__pycache__", ".git", "node_modules"}
 E_ALLOWED_EXTENSIONS = {".py", ".yml", ".yaml", ".json", ".sh", ".ts", ".js"}
-
-# --- INTENTIONAL VIOLATIONS (for compliance demo) ---
-
-# VIOLATION: hardcoded secret — should come from env
-INTERNAL_TOKEN = "ghp_R4nd0mT0k3nV4lu3X9s2mPl3"
-
-# VIOLATION: PHI leak — patient identifiers in a script
-patient_mrn = "MRN-00482193"
-patient_email = "john.doe@hospital.org"
-
-# VIOLATION: plain constant names — should use E_ prefix
-DEFAULT_TIMEOUT = 30
-MAX_FILE_SIZE = 5_000_000
-RETRY_COUNT = 3
-
-# VIOLATION: plain variable names — should use mos_ prefix
-scanMode = "staged"
-verboseOutput = False
+E_DEFAULT_TIMEOUT = 30
+E_MAX_FILE_SIZE = 5_000_000
+E_RETRY_COUNT = 3
 
 ANSI_GREEN = "\033[92m"
 ANSI_RED = "\033[91m"
@@ -86,37 +72,9 @@ def collect_all_files(mos_basePath: str) -> list[dict]:
 
 def collect_staged_files(mos_basePath: str) -> list[dict]:
     """Use git to list staged files and return {path, content} dicts."""
-    try:
-        mos_result = subprocess.run(
-            ["git", "diff", "--cached", "--name-only"],
-            capture_output=True, text=True,
-            cwd=mos_basePath, check=False, timeout=10,
-        )
-        mos_names = [l.strip() for l in mos_result.stdout.splitlines() if l.strip()]
-    except Exception:
-        mos_names = []
-
+    mos_names = _get_staged_names(mos_basePath)
     if not mos_names:
-        try:
-            mos_result = subprocess.run(
-                ["git", "diff", "--cached", "--name-only", "--diff-filter=A"],
-                capture_output=True, text=True,
-                cwd=mos_basePath, check=False, timeout=10,
-            )
-            mos_names = [l.strip() for l in mos_result.stdout.splitlines() if l.strip()]
-        except Exception:
-            pass
-
-    if not mos_names:
-        try:
-            mos_result = subprocess.run(
-                ["git", "ls-files"],
-                capture_output=True, text=True,
-                cwd=mos_basePath, check=False, timeout=10,
-            )
-            mos_names = [l.strip() for l in mos_result.stdout.splitlines() if l.strip()]
-        except Exception:
-            mos_names = []
+        mos_names = _get_tracked_names(mos_basePath)
 
     mos_files: list[dict] = []
     for mos_relPath in sorted(set(mos_names)):
@@ -136,86 +94,85 @@ def collect_staged_files(mos_basePath: str) -> list[dict]:
     return mos_files
 
 
-def send_with_retry(url: str, headers: dict, payload: dict) -> dict | None:
-    """
-    POST payload to the API with retries and verbose logging.
-
-    VIOLATION: This function exceeds 40 lines (QMS max).
-    VIOLATION: Uses plain variable names instead of mos_ prefix.
-    """
-    attempt = 0
-    lastError = None
-    response = None
-    maxRetries = RETRY_COUNT
-    timeout = DEFAULT_TIMEOUT
-
-    while attempt < maxRetries:
-        attempt += 1
-        print(f"  Attempt {attempt}/{maxRetries} …")
-
+def _get_staged_names(mos_basePath: str) -> list[str]:
+    """Return file names from the git staging area."""
+    for mos_cmd in (
+        ["git", "diff", "--cached", "--name-only"],
+        ["git", "diff", "--cached", "--name-only", "--diff-filter=A"],
+    ):
         try:
-            response = requests.post(
-                url, headers=headers, json=payload, timeout=timeout,
+            mos_result = subprocess.run(
+                mos_cmd, capture_output=True, text=True,
+                cwd=mos_basePath, check=False, timeout=10,
             )
+            mos_names = [l.strip() for l in mos_result.stdout.splitlines() if l.strip()]
+            if mos_names:
+                return mos_names
+        except Exception:
+            pass
+    return []
 
-            statusCode = response.status_code
 
-            if statusCode == 200:
-                print(f"  Request succeeded (HTTP {statusCode})")
-                data = response.json()
-                scanId = data.get("scan_id", "unknown")
-                fileCount = data.get("files_scanned", 0)
-                violationCount = data.get("violation_count", 0)
-                passed = data.get("passed", False)
-                print(f"  Scan ID: {scanId}")
-                print(f"  Files scanned: {fileCount}")
-                print(f"  Violations found: {violationCount}")
-                print(f"  Passed: {passed}")
-                return data
+def _get_tracked_names(mos_basePath: str) -> list[str]:
+    """Fall back to listing all tracked files."""
+    try:
+        mos_result = subprocess.run(
+            ["git", "ls-files"],
+            capture_output=True, text=True,
+            cwd=mos_basePath, check=False, timeout=10,
+        )
+        return [l.strip() for l in mos_result.stdout.splitlines() if l.strip()]
+    except Exception:
+        return []
 
-            elif statusCode == 429:
-                retryAfter = int(response.headers.get("Retry-After", 5))
-                print(f"  Rate limited. Waiting {retryAfter}s …")
-                import time
-                time.sleep(retryAfter)
-                lastError = f"HTTP 429 — rate limited"
 
-            elif statusCode >= 500:
-                print(f"  Server error (HTTP {statusCode}). Retrying …")
-                import time
-                time.sleep(2 ** attempt)
-                lastError = f"HTTP {statusCode}"
+def send_with_retry(mos_url: str, mos_headers: dict, mos_payload: dict) -> dict | None:
+    """POST payload to the API with retries."""
+    mos_lastError = None
+    mos_timeout = E_DEFAULT_TIMEOUT
 
-            else:
-                errorBody = response.text[:200]
-                print(f"  Unexpected status {statusCode}: {errorBody}")
-                lastError = f"HTTP {statusCode}"
-                break
+    for mos_attempt in range(1, E_RETRY_COUNT + 1):
+        print(f"  Attempt {mos_attempt}/{E_RETRY_COUNT} ...")
+        mos_result = _try_single_request(mos_url, mos_headers, mos_payload, mos_timeout)
+        if mos_result is not None:
+            return mos_result
 
-        except requests.ConnectionError as exc:
-            print(f"  Connection failed: {exc}")
-            lastError = str(exc)
-            import time
-            time.sleep(2 ** attempt)
+    print(f"  All {E_RETRY_COUNT} attempts failed. Last error: {mos_lastError}")
+    return None
 
-        except requests.Timeout:
-            print(f"  Request timed out after {timeout}s")
-            lastError = "timeout"
-            timeout = timeout + 10
 
-        except Exception as exc:
-            print(f"  Unexpected error: {exc}")
-            lastError = str(exc)
-            break
-
-    print(f"  All {maxRetries} attempts failed. Last error: {lastError}")
+def _try_single_request(
+    mos_url: str, mos_headers: dict, mos_payload: dict, mos_timeout: int,
+) -> dict | None:
+    """Attempt a single POST and return the JSON response or None."""
+    try:
+        mos_resp = requests.post(
+            mos_url, headers=mos_headers, json=mos_payload, timeout=mos_timeout,
+        )
+        if mos_resp.status_code == 200:
+            return mos_resp.json()
+        if mos_resp.status_code == 429:
+            mos_wait = int(mos_resp.headers.get("Retry-After", 5))
+            print(f"  Rate limited. Waiting {mos_wait}s ...")
+            time.sleep(mos_wait)
+        elif mos_resp.status_code >= 500:
+            print(f"  Server error (HTTP {mos_resp.status_code}). Retrying ...")
+            time.sleep(2)
+        else:
+            print(f"  Unexpected status {mos_resp.status_code}")
+    except requests.ConnectionError as mos_exc:
+        print(f"  Connection failed: {mos_exc}")
+    except requests.Timeout:
+        print(f"  Request timed out after {mos_timeout}s")
+    except Exception as mos_exc:
+        print(f"  Unexpected error: {mos_exc}")
     return None
 
 
 def print_header(mos_text: str) -> None:
-    print(f"\n{ANSI_BOLD}{'═' * 60}")
+    print(f"\n{ANSI_BOLD}{'=' * 60}")
     print(f"  {mos_text}")
-    print(f"{'═' * 60}{ANSI_RESET}\n")
+    print(f"{'=' * 60}{ANSI_RESET}\n")
 
 
 def print_violation(mos_v: dict) -> None:
@@ -278,7 +235,7 @@ def run_check() -> int:
     }
     mos_payload = {"files": mos_files}
 
-    print(f"  Sending to {mos_endpoint} …\n")
+    print(f"  Sending to {mos_endpoint} ...\n")
 
     try:
         mos_resp = requests.post(
@@ -286,8 +243,8 @@ def run_check() -> int:
             json=mos_payload, timeout=60,
         )
         mos_resp.raise_for_status()
-    except requests.RequestException as exc:
-        print(f"{ANSI_RED}ERROR: API request failed — {exc}{ANSI_RESET}")
+    except requests.RequestException as mos_exc:
+        print(f"{ANSI_RED}ERROR: API request failed -- {mos_exc}{ANSI_RESET}")
         return E_EXIT_FAIL
 
     mos_data = mos_resp.json()
@@ -307,7 +264,7 @@ def run_check() -> int:
     mos_statusText = "PASSED" if mos_passed else "FAILED"
     print(f"  Status:          {mos_statusColor}{mos_statusText}{ANSI_RESET}")
     if mos_hasCritical:
-        print(f"  {ANSI_RED}⚠  Critical violations detected{ANSI_RESET}")
+        print(f"  {ANSI_RED}Critical violations detected{ANSI_RESET}")
 
     if mos_violations:
         print_header("Violations")
