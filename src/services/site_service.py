@@ -1,14 +1,14 @@
 """
 Site CRUD service -- manages clinical trial sites.
 
-All operations are audit-logged with user context, timestamps,
-and hash-chained immutability.
+All operations are audit-logged with user identity, client IP,
+timestamps, and hash-chained immutability.
 """
 
 import logging
 from datetime import datetime, timezone
 
-from flask import g
+from flask import g, request
 
 from src.models import (
     E_ACTIVE_STATUS,
@@ -25,28 +25,33 @@ mos_logger = logging.getLogger(__name__)
 
 def _log_audit(mos_action: str, mos_resourceId: str, mos_details: str = "") -> None:
     """Append an immutable audit entry for a site operation."""
-    mos_userId = getattr(g, "user_role", "system")
+    mos_userId = getattr(g, "user_id", "system")
+    mos_userRole = getattr(g, "user_role", "system")
+    mos_clientIp = request.remote_addr if request else "unknown"
     append_audit_entry({
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "user": mos_userId,
+        "user_id": mos_userId,
+        "user_role": mos_userRole,
+        "client_ip": mos_clientIp,
         "action": mos_action,
         "resource_type": "site",
         "resource_id": mos_resourceId,
         "details": mos_details,
     })
-    mos_logger.info("AUDIT: %s %s by %s", mos_action, mos_resourceId, mos_userId)
+    mos_logger.info(
+        "AUDIT: %s %s by user=%s role=%s ip=%s",
+        mos_action, mos_resourceId, mos_userId, mos_userRole, mos_clientIp,
+    )
 
 
 def get_all_sites() -> list[dict]:
     """Return all sites as a list."""
-    mos_siteList = list(mos_siteStore.values())
-    return mos_siteList
+    return list(mos_siteStore.values())
 
 
 def get_site_by_id(mos_siteId: str) -> dict | None:
     """Look up a single site by its ID."""
-    mos_result = mos_siteStore.get(mos_siteId)
-    return mos_result
+    return mos_siteStore.get(mos_siteId)
 
 
 def create_site(

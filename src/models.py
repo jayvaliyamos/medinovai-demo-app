@@ -3,7 +3,7 @@ In-memory data models for clinical trial patients and sites.
 
 Provides JSON-file persistence with integrity-verified backups,
 audit log immutability via SHA-256 hash chaining,
-and AES-based (Fernet) encryption for PHI fields at rest.
+and AES (Fernet) encryption for PHI fields at rest with PBKDF2 key derivation.
 """
 
 import base64
@@ -16,6 +16,8 @@ import uuid
 from datetime import datetime, timezone
 
 from cryptography.fernet import Fernet
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+from cryptography.hazmat.primitives import hashes
 
 E_MAX_PATIENTS_PER_SITE = 500
 E_DEFAULT_STATUS = "screening"
@@ -25,6 +27,9 @@ E_WITHDRAWN_STATUS = "withdrawn"
 E_DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 E_BACKUP_DIR = os.path.join(E_DATA_DIR, "backups")
 E_PHI_FIELDS = {"first_name", "last_name"}
+E_KDF_ITERATIONS = 480_000
+E_KDF_SALT = b"medinovai-qms-phi-salt-v1"
+E_MAX_BACKUPS = 30
 
 mos_patientStore: dict[str, dict] = {}
 mos_siteStore: dict[str, dict] = {}
@@ -35,27 +40,40 @@ mos_auditChainHash: str = "0" * 64
 mos_logger = logging.getLogger(__name__)
 
 
+def _derive_fernet_key() -> bytes:
+    """Derive a Fernet key via PBKDF2-HMAC-SHA256."""
+    mos_passphrase = os.environ.get("APP_ENCRYPTION_KEY", "")
+    if not mos_passphrase:
+        raise RuntimeError("APP_ENCRYPTION_KEY environment variable is required")
+    mos_kdf = PBKDF2HMAC(
+        algorithm=hashes.SHA256(),
+        length=32,
+        salt=E_KDF_SALT,
+        iterations=E_KDF_ITERATIONS,
+    )
+    mos_key = mos_kdf.derive(mos_passphrase.encode("utf-8"))
+    return base64.urlsafe_b64encode(mos_key)
+
+
 def _get_fernet() -> Fernet:
-    """Derive a Fernet key from the APP_ENCRYPTION_KEY env var."""
-    mos_raw = os.environ.get("APP_ENCRYPTION_KEY", "default-dev-key-change-in-prod")
-    mos_digest = hashlib.sha256(mos_raw.encode()).digest()
-    mos_b64Key = base64.urlsafe_b64encode(mos_digest)
-    return Fernet(mos_b64Key)
+    """Return a Fernet instance using PBKDF2-derived key."""
+    return Fernet(_derive_fernet_key())
 
 
 def encrypt_value(mos_plaintext: str) -> str:
-    """Encrypt a string using Fernet (AES-128-CBC)."""
+    """Encrypt a string using Fernet (AES-128-CBC via PBKDF2 key)."""
     mos_fernet = _get_fernet()
     mos_token = mos_fernet.encrypt(mos_plaintext.encode("utf-8"))
     return "ENC:" + mos_token.decode("ascii")
 
 
 def decrypt_value(mos_ciphertext: str) -> str:
-    """Decrypt a Fernet-encrypted string."""
+    """Decrypt a Fernet-encrypted string with audit logging."""
     if not mos_ciphertext.startswith("ENC:"):
         return mos_ciphertext
     mos_fernet = _get_fernet()
     mos_plain = mos_fernet.decrypt(mos_ciphertext[4:].encode("ascii"))
+    mos_logger.info("PHI_DECRYPT: decryption operation performed")
     return mos_plain.decode("utf-8")
 
 
@@ -69,11 +87,19 @@ def _encrypt_phi_fields(mos_record: dict) -> dict:
 
 
 def _decrypt_phi_fields(mos_record: dict) -> dict:
-    """Return a copy with PHI fields decrypted."""
+    """Return a copy with PHI fields decrypted and audit-logged."""
     mos_copy = dict(mos_record)
+    mos_recordId = mos_copy.get("id", "unknown")
+    mos_decryptedAny = False
     for mos_field in E_PHI_FIELDS:
         if mos_field in mos_copy and str(mos_copy[mos_field]).startswith("ENC:"):
             mos_copy[mos_field] = decrypt_value(str(mos_copy[mos_field]))
+            mos_decryptedAny = True
+    if mos_decryptedAny:
+        mos_logger.info(
+            "PHI_DECRYPT: decrypted PHI for record=%s at %s",
+            mos_recordId, datetime.now(timezone.utc).isoformat(),
+        )
     return mos_copy
 
 
@@ -106,10 +132,28 @@ def _sha256_of_file(mos_path: str) -> str:
     return mos_hash.hexdigest()
 
 
+def _enforce_backup_retention() -> None:
+    """Remove oldest backups beyond E_MAX_BACKUPS manifests."""
+    try:
+        mos_manifests = sorted(
+            f for f in os.listdir(E_BACKUP_DIR) if f.endswith("_manifest.json")
+        )
+        while len(mos_manifests) > E_MAX_BACKUPS:
+            mos_oldest = mos_manifests.pop(0)
+            mos_prefix = mos_oldest.replace("_manifest.json", "")
+            for mos_f in os.listdir(E_BACKUP_DIR):
+                if mos_f.startswith(mos_prefix):
+                    os.remove(os.path.join(E_BACKUP_DIR, mos_f))
+            mos_logger.info("Backup retention: removed %s", mos_prefix)
+    except OSError as mos_exc:
+        mos_logger.warning("Backup retention cleanup error: %s", mos_exc)
+
+
 def _create_backup_with_verification() -> None:
-    """Copy data files to backups and write a manifest with checksums."""
+    """Copy data files to backups with checksums and retention."""
     mos_ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     mos_manifest: dict[str, str] = {}
+    mos_allOk = True
     for mos_name in ("patients.json", "sites.json", "audit.json"):
         mos_src = os.path.join(E_DATA_DIR, mos_name)
         if not os.path.isfile(mos_src):
@@ -120,12 +164,20 @@ def _create_backup_with_verification() -> None:
             mos_srcHash = _sha256_of_file(mos_src)
             mos_dstHash = _sha256_of_file(mos_dst)
             if mos_srcHash != mos_dstHash:
-                mos_logger.error("Backup integrity FAIL for %s", mos_name)
-            mos_manifest[mos_name] = mos_srcHash
+                mos_logger.error("Backup integrity FAIL: %s", mos_name)
+                mos_allOk = False
+            else:
+                mos_manifest[mos_name] = mos_srcHash
         except OSError as mos_exc:
-            mos_logger.warning("Backup failed for %s: %s", mos_name, mos_exc)
+            mos_logger.error("Backup copy failed for %s: %s", mos_name, mos_exc)
+            mos_allOk = False
     mos_manifestPath = os.path.join(E_BACKUP_DIR, f"{mos_ts}_manifest.json")
     _safe_write_json(mos_manifestPath, mos_manifest)
+    if mos_allOk:
+        mos_logger.info("Backup created and verified: %s", mos_ts)
+    else:
+        mos_logger.error("Backup completed with errors: %s", mos_ts)
+    _enforce_backup_retention()
 
 
 def persist_stores() -> None:

@@ -2,7 +2,8 @@
 Patient CRUD service -- manages clinical trial patients.
 
 All operations including PHI reads are audit-logged with user context,
-timestamps, client IP, and hash-chained immutability.
+client IP, timestamps, and hash-chained immutability.
+Status updates are validated against allowed values.
 """
 
 import logging
@@ -19,17 +20,20 @@ from src.models import (
 )
 
 E_MAX_RETRIES = 3
+E_VALID_STATUSES = {"screening", "active", "completed", "withdrawn", "suspended"}
 
 mos_logger = logging.getLogger(__name__)
 
 
 def _log_audit(mos_action: str, mos_resourceId: str, mos_details: str = "") -> None:
     """Append an immutable audit entry for a patient operation."""
-    mos_userId = getattr(g, "user_role", "system")
+    mos_userId = getattr(g, "user_id", "system")
+    mos_userRole = getattr(g, "user_role", "system")
     mos_clientIp = request.remote_addr if request else "unknown"
     append_audit_entry({
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "user": mos_userId,
+        "user_id": mos_userId,
+        "user_role": mos_userRole,
         "client_ip": mos_clientIp,
         "action": mos_action,
         "resource_type": "patient",
@@ -37,23 +41,21 @@ def _log_audit(mos_action: str, mos_resourceId: str, mos_details: str = "") -> N
         "details": mos_details,
     })
     mos_logger.info(
-        "AUDIT: %s %s by %s from %s",
-        mos_action, mos_resourceId, mos_userId, mos_clientIp,
+        "AUDIT: %s %s by user=%s role=%s ip=%s",
+        mos_action, mos_resourceId, mos_userId, mos_userRole, mos_clientIp,
     )
 
 
 def get_all_patients() -> list[dict]:
-    """Return all patients as a list (logged as PHI access)."""
+    """Return all patients (logged as PHI access)."""
     _log_audit("PHI_ACCESS_LIST", "all", "list all patients")
-    mos_patientList = list(mos_patientStore.values())
-    return mos_patientList
+    return list(mos_patientStore.values())
 
 
 def get_patient_by_id(mos_phi_patientId: str) -> dict | None:
     """Look up a single patient by ID (logged as PHI access)."""
     _log_audit("PHI_ACCESS_READ", mos_phi_patientId, "read patient record")
-    mos_result = mos_patientStore.get(mos_phi_patientId)
-    return mos_result
+    return mos_patientStore.get(mos_phi_patientId)
 
 
 def create_patient(
@@ -82,7 +84,17 @@ def update_patient_status(
     mos_phi_patientId: str,
     mos_newStatus: str,
 ) -> dict | None:
-    """Update a patient's trial status with audit trail."""
+    """Update a patient's status after validating against allowed values."""
+    if mos_newStatus not in E_VALID_STATUSES:
+        mos_logger.warning(
+            "Invalid status '%s' for patient %s", mos_newStatus, mos_phi_patientId,
+        )
+        _log_audit(
+            "VALIDATION_FAIL", mos_phi_patientId,
+            f"invalid_status={mos_newStatus}",
+        )
+        return None
+
     mos_patient = mos_patientStore.get(mos_phi_patientId)
     if mos_patient is None:
         return None
@@ -113,7 +125,7 @@ def delete_patient(mos_phi_patientId: str) -> bool:
 
 
 def search_patients_by_site(mos_siteId: str) -> list[dict]:
-    """Return all patients enrolled at a given site (logged as PHI access)."""
+    """Return patients at a site (logged as PHI access)."""
     _log_audit("PHI_ACCESS_SEARCH", mos_siteId, "search patients by site")
     mos_results = []
     for mos_patient in mos_patientStore.values():
