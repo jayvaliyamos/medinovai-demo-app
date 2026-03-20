@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>ISO 13485:2016 QMS Audit Report â RPT-20260320053311</title>
+<title>ISO 13485:2016 QMS Audit Report â RPT-20260320053723</title>
 <style>
   @page { size: A4; margin: 2cm; }
   * { box-sizing: border-box; }
@@ -46,506 +46,199 @@
 <div class="confidential">CONFIDENTIAL â ISO 13485 COMPLIANCE AUDIT REPORT</div>
 <div class="header">
     <h1>ISO 13485:2016 QMS Audit Report</h1>
-    <h2>Report ID: RPT-20260320053311</h2>
+    <h2>Report ID: RPT-20260320053723</h2>
     <div class="meta-grid">
         <div><strong>Standard:</strong> ISO 13485</div>
         <div><strong>Verdict:</strong> <span class="verdict" style="background:#ef4444">FAIL</span></div>
-        <div><strong>Analyzed:</strong> 2026-03-20T05:34:36.752815+00:00</div>
+        <div><strong>Analyzed:</strong> 2026-03-20T05:38:01.245224+00:00</div>
         <div><strong>Files:</strong> 6</div>
         <div><strong>Model:</strong> claude</div>
         <div><strong>Schema:</strong> v1.0.0</div>
     </div>
 </div>
 
-<div class="exec-summary">Analysis identified 8 finding(s): 1 critical, 4 major, 3 minor, 0 observation(s). Compliance score: 44.0%. Verdict: FAIL.</div>
+<div class="exec-summary">Analysis identified 5 finding(s): 1 critical, 2 major, 2 minor, 0 observation(s). Compliance score: 63.0%. Verdict: FAIL.</div>
 
 <div class="summary-cards">
-    <div class="summary-card"><div class="score" style="color:#ef4444">44.0%</div><div class="label">Score</div></div>
+    <div class="summary-card"><div class="score" style="color:#ef4444">63.0%</div><div class="label">Score</div></div>
     <div class="summary-card"><div class="num" style="color:#ef4444">1</div><div class="label">Critical</div></div>
-    <div class="summary-card"><div class="num" style="color:#f97316">4</div><div class="label">Major</div></div>
-    <div class="summary-card"><div class="num" style="color:#eab308">3</div><div class="label">Minor</div></div>
+    <div class="summary-card"><div class="num" style="color:#f97316">2</div><div class="label">Major</div></div>
+    <div class="summary-card"><div class="num" style="color:#eab308">2</div><div class="label">Minor</div></div>
     <div class="summary-card"><div class="num" style="color:#6b7280">0</div><div class="label">Observation</div></div>
 </div>
 
 <h2 class="section-title">Section Summary</h2>
 <table>
     <thead><tr><th>Section</th><th>Findings</th><th>Status</th></tr></thead>
-    <tbody><tr><td>4.2 â Documentation Requirements</td><td>5</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>7.1 â Planning of Product Realization</td><td>5</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>7.3 â Design and Development</td><td>7</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>7.5 â Production and Service Provision</td><td>7</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>8.2 â Monitoring and Measurement</td><td>5</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>8.5 â Improvement (CAPA)</td><td>5</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr></tbody>
+    <tbody><tr><td>4.2 â Documentation Requirements</td><td>2</td><td><span style="color:#10b981;font-weight:700">PASS</span></td></tr><tr><td>7.1 â Planning of Product Realization</td><td>1</td><td><span style="color:#10b981;font-weight:700">PASS</span></td></tr><tr><td>7.3 â Design and Development</td><td>1</td><td><span style="color:#10b981;font-weight:700">PASS</span></td></tr><tr><td>7.5 â Production and Service Provision</td><td>1</td><td><span style="color:#10b981;font-weight:700">PASS</span></td></tr><tr><td>8.2 â Monitoring and Measurement</td><td>3</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>8.5 â Improvement (CAPA)</td><td>1</td><td><span style="color:#10b981;font-weight:700">PASS</span></td></tr></tbody>
 </table>
 
 
         <div class="template-section">
             <div class="template-section-header">
                 <h3>4.2 â Documentation Requirements</h3>
-                <span style="font-size:12px;color:#64748b;">5 findings</span>
-                <span class="section-status" style="background:#ef4444">FAIL</span>
+                <span style="font-size:12px;color:#64748b;">2 findings</span>
+                <span class="section-status" style="background:#10b981">PASS</span>
             </div>
             <div class="section-body">
                 <p class="section-desc">Document control, record control, quality manual. Verifies SOP compliance and document version management.</p>
                 
         <div class="finding-card">
             <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing audit trail on site operations</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
-            </div>
-            <p class="finding-desc">Site service operations (create, update, delete) do not generate audit log entries like patient operations do. This creates an incomplete audit trail for regulatory compliance.</p>
-            <pre class="evidence">def create_site(
-    mos_siteName: str,
-    mos_principalInvestigator: str,
-    mos_location: str,
-) -> dict:</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/services/site_service.py:25</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Add _log_audit() calls to all site service operations (create_site, update_site, delete_site) similar to patient_service.py implementation</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">No data backup and recovery procedures</span>
+                <span class="severity-badge" style="background:#eab308">MINOR</span>
+                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
+                <span class="finding-title">Missing data backup integrity verification</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
             </div>
-            <p class="finding-desc">The application persists critical clinical trial data to local files but lacks backup mechanisms or recovery procedures required for data integrity assurance.</p>
-            <pre class="evidence">def persist_stores() -> None:
-    """Flush in-memory stores to JSON files for durability."""
-    _ensure_data_dir()</pre>
+            <p class="finding-desc">Backup creation function copies files but does not verify backup integrity or maintain backup metadata. This could lead to undetected backup corruption affecting data recovery capabilities.</p>
+            <pre class="evidence">def _create_backup() -> None:
+    """Copy current data files into the backups directory."""
+    mos_timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    for mos_name in ("patients.json", "sites.json", "audit.json"):
+        mos_src = os.path.join(E_DATA_DIR, mos_name)
+        if os.path.isfile(mos_src):
+            mos_dst = os.path.join(E_BACKUP_DIR, f"{mos_timestamp}_{mos_name}")
+            try:
+                shutil.copy2(mos_src, mos_dst)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:20</div>
+                <div><strong>File:</strong> src/models.py:88</div>
                 <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
                 <div><strong>Category:</strong> DATA_INTEGRITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement automated backup procedures, data integrity checks, and documented recovery processes for the data directory</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Incomplete error handling in data persistence</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
-            </div>
-            <p class="finding-desc">The persist_stores() function catches OSError but continues execution silently, potentially leading to data loss without proper notification to operators.</p>
-            <pre class="evidence">except OSError as mos_exc:
-        mos_logger.error("Failed to persist data: %s", mos_exc)</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:30</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§8.2.3</div>
-                <div><strong>Category:</strong> DATA_INTEGRITY</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Add alerting mechanism for persistence failures and implement retry logic or alternative storage to prevent data loss</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">No audit trail immutability protection</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
-            </div>
-            <p class="finding-desc">The audit log is stored as a mutable list that can be modified or deleted, lacking protection mechanisms to ensure audit trail integrity required for regulatory compliance.</p>
-            <pre class="evidence">mos_auditLog: list[dict] = []</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:14</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement audit log protection mechanisms such as cryptographic hashing, write-only access, or use of immutable storage systems</div>
+            <div class="remediation"><strong>Remediation:</strong> Add checksum verification after backup creation and maintain a backup manifest with integrity hashes. Implement periodic backup restoration tests to verify recoverability.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#eab308">MINOR</span>
                 <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">Missing input sanitization for audit log entries</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+                <span class="finding-title">Insufficient access control logging granularity</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
             </div>
-            <p class="finding-desc">User-provided data is directly inserted into audit log entries without sanitization, potentially allowing log injection attacks that could compromise audit trail integrity.</p>
-            <pre class="evidence">_log_audit(
-        "UPDATE_STATUS", mos_phi_patientId,
-        f"old={mos_oldStatus} new={mos_newStatus}",
-    )</pre>
+            <p class="finding-desc">Authentication failures are logged but authorization denials only log the role mismatch without capturing the specific resource or action attempted. This limits security incident investigation capabilities.</p>
+            <pre class="evidence">if mos_currentRole not in mos_allowedRoles:
+    mos_logger.warning(
+        "Authorization denied: role=%s required=%s path=%s",
+        mos_currentRole, mos_allowedRoles, request.path,
+    )
+    return jsonify({"error": E_FORBIDDEN_MSG}), 403</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/patient_service.py:30</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> SECURITY</div>
+                <div><strong>File:</strong> src/utils/auth.py:58</div>
+                <div><strong>Clauses:</strong> ISO 27001 A.9.4.2</div>
+                <div><strong>Category:</strong> AUDIT_TRAIL</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement input sanitization for all data written to audit logs, removing or escaping special characters that could be used for injection</div>
+            <div class="remediation"><strong>Remediation:</strong> Enhance authorization logging to include user identification, requested resource IDs, specific action attempted, and client IP address for complete audit trail.</div>
         </div>
             </div>
         </div>
         <div class="template-section">
             <div class="template-section-header">
                 <h3>7.1 â Planning of Product Realization</h3>
-                <span style="font-size:12px;color:#64748b;">5 findings</span>
-                <span class="section-status" style="background:#ef4444">FAIL</span>
+                <span style="font-size:12px;color:#64748b;">1 finding</span>
+                <span class="section-status" style="background:#10b981">PASS</span>
             </div>
             <div class="section-body">
                 <p class="section-desc">Risk management integration, quality objectives for product realization.</p>
                 
         <div class="finding-card">
             <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing audit trail on site operations</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
-            </div>
-            <p class="finding-desc">Site service operations (create, update, delete) do not generate audit log entries like patient operations do. This creates an incomplete audit trail for regulatory compliance.</p>
-            <pre class="evidence">def create_site(
-    mos_siteName: str,
-    mos_principalInvestigator: str,
-    mos_location: str,
-) -> dict:</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/services/site_service.py:25</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Add _log_audit() calls to all site service operations (create_site, update_site, delete_site) similar to patient_service.py implementation</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">No data backup and recovery procedures</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
-            </div>
-            <p class="finding-desc">The application persists critical clinical trial data to local files but lacks backup mechanisms or recovery procedures required for data integrity assurance.</p>
-            <pre class="evidence">def persist_stores() -> None:
-    """Flush in-memory stores to JSON files for durability."""
-    _ensure_data_dir()</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:20</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> DATA_INTEGRITY</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement automated backup procedures, data integrity checks, and documented recovery processes for the data directory</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Incomplete error handling in data persistence</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
-            </div>
-            <p class="finding-desc">The persist_stores() function catches OSError but continues execution silently, potentially leading to data loss without proper notification to operators.</p>
-            <pre class="evidence">except OSError as mos_exc:
-        mos_logger.error("Failed to persist data: %s", mos_exc)</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:30</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§8.2.3</div>
-                <div><strong>Category:</strong> DATA_INTEGRITY</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Add alerting mechanism for persistence failures and implement retry logic or alternative storage to prevent data loss</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">No audit trail immutability protection</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
-            </div>
-            <p class="finding-desc">The audit log is stored as a mutable list that can be modified or deleted, lacking protection mechanisms to ensure audit trail integrity required for regulatory compliance.</p>
-            <pre class="evidence">mos_auditLog: list[dict] = []</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:14</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement audit log protection mechanisms such as cryptographic hashing, write-only access, or use of immutable storage systems</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
                 <span class="severity-badge" style="background:#eab308">MINOR</span>
                 <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">Missing input sanitization for audit log entries</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+                <span class="finding-title">Missing data backup integrity verification</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
             </div>
-            <p class="finding-desc">User-provided data is directly inserted into audit log entries without sanitization, potentially allowing log injection attacks that could compromise audit trail integrity.</p>
-            <pre class="evidence">_log_audit(
-        "UPDATE_STATUS", mos_phi_patientId,
-        f"old={mos_oldStatus} new={mos_newStatus}",
-    )</pre>
+            <p class="finding-desc">Backup creation function copies files but does not verify backup integrity or maintain backup metadata. This could lead to undetected backup corruption affecting data recovery capabilities.</p>
+            <pre class="evidence">def _create_backup() -> None:
+    """Copy current data files into the backups directory."""
+    mos_timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    for mos_name in ("patients.json", "sites.json", "audit.json"):
+        mos_src = os.path.join(E_DATA_DIR, mos_name)
+        if os.path.isfile(mos_src):
+            mos_dst = os.path.join(E_BACKUP_DIR, f"{mos_timestamp}_{mos_name}")
+            try:
+                shutil.copy2(mos_src, mos_dst)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/patient_service.py:30</div>
+                <div><strong>File:</strong> src/models.py:88</div>
                 <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> SECURITY</div>
+                <div><strong>Category:</strong> DATA_INTEGRITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement input sanitization for all data written to audit logs, removing or escaping special characters that could be used for injection</div>
+            <div class="remediation"><strong>Remediation:</strong> Add checksum verification after backup creation and maintain a backup manifest with integrity hashes. Implement periodic backup restoration tests to verify recoverability.</div>
         </div>
             </div>
         </div>
         <div class="template-section">
             <div class="template-section-header">
                 <h3>7.3 â Design and Development</h3>
-                <span style="font-size:12px;color:#64748b;">7 findings</span>
-                <span class="section-status" style="background:#ef4444">FAIL</span>
+                <span style="font-size:12px;color:#64748b;">1 finding</span>
+                <span class="section-status" style="background:#10b981">PASS</span>
             </div>
             <div class="section-body">
                 <p class="section-desc">Design inputs, outputs, review, verification, validation, transfer, and change control.</p>
                 
         <div class="finding-card">
             <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing audit trail on site operations</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
-            </div>
-            <p class="finding-desc">Site service operations (create, update, delete) do not generate audit log entries like patient operations do. This creates an incomplete audit trail for regulatory compliance.</p>
-            <pre class="evidence">def create_site(
-    mos_siteName: str,
-    mos_principalInvestigator: str,
-    mos_location: str,
-) -> dict:</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/services/site_service.py:25</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Add _log_audit() calls to all site service operations (create_site, update_site, delete_site) similar to patient_service.py implementation</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">No data backup and recovery procedures</span>
+                <span class="severity-badge" style="background:#eab308">MINOR</span>
+                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
+                <span class="finding-title">Missing data backup integrity verification</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
             </div>
-            <p class="finding-desc">The application persists critical clinical trial data to local files but lacks backup mechanisms or recovery procedures required for data integrity assurance.</p>
-            <pre class="evidence">def persist_stores() -> None:
-    """Flush in-memory stores to JSON files for durability."""
-    _ensure_data_dir()</pre>
+            <p class="finding-desc">Backup creation function copies files but does not verify backup integrity or maintain backup metadata. This could lead to undetected backup corruption affecting data recovery capabilities.</p>
+            <pre class="evidence">def _create_backup() -> None:
+    """Copy current data files into the backups directory."""
+    mos_timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    for mos_name in ("patients.json", "sites.json", "audit.json"):
+        mos_src = os.path.join(E_DATA_DIR, mos_name)
+        if os.path.isfile(mos_src):
+            mos_dst = os.path.join(E_BACKUP_DIR, f"{mos_timestamp}_{mos_name}")
+            try:
+                shutil.copy2(mos_src, mos_dst)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:20</div>
+                <div><strong>File:</strong> src/models.py:88</div>
                 <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
                 <div><strong>Category:</strong> DATA_INTEGRITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement automated backup procedures, data integrity checks, and documented recovery processes for the data directory</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Incomplete error handling in data persistence</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
-            </div>
-            <p class="finding-desc">The persist_stores() function catches OSError but continues execution silently, potentially leading to data loss without proper notification to operators.</p>
-            <pre class="evidence">except OSError as mos_exc:
-        mos_logger.error("Failed to persist data: %s", mos_exc)</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:30</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§8.2.3</div>
-                <div><strong>Category:</strong> DATA_INTEGRITY</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Add alerting mechanism for persistence failures and implement retry logic or alternative storage to prevent data loss</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">No audit trail immutability protection</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
-            </div>
-            <p class="finding-desc">The audit log is stored as a mutable list that can be modified or deleted, lacking protection mechanisms to ensure audit trail integrity required for regulatory compliance.</p>
-            <pre class="evidence">mos_auditLog: list[dict] = []</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:14</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement audit log protection mechanisms such as cryptographic hashing, write-only access, or use of immutable storage systems</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#eab308">MINOR</span>
-                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">FUNCTION_TOO_LONG: Function '_register_patient_routes' is 71 lines (max 40)</span>
-                <span class="source-badge">Scanner</span> <span class="cap-badge">CAP-006</span>
-            </div>
-            <p class="finding-desc">Function '_register_patient_routes' is 71 lines (max 40)</p>
-            
-            <div class="finding-meta">
-                <div><strong>File:</strong> src\app.py:78</div>
-                <div><strong>Clauses:</strong> IEC 62304 IEC 62304 Â§5.5 â Software unit implementation</div>
-                <div><strong>Category:</strong> CODE_QUALITY</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Refactor '_register_patient_routes' into smaller functions.</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#eab308">MINOR</span>
-                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">FUNCTION_TOO_LONG: Function '_register_site_routes' is 65 lines (max 40)</span>
-                <span class="source-badge">Scanner</span> <span class="cap-badge">CAP-006</span>
-            </div>
-            <p class="finding-desc">Function '_register_site_routes' is 65 lines (max 40)</p>
-            
-            <div class="finding-meta">
-                <div><strong>File:</strong> src\app.py:152</div>
-                <div><strong>Clauses:</strong> IEC 62304 IEC 62304 Â§5.5 â Software unit implementation</div>
-                <div><strong>Category:</strong> CODE_QUALITY</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Refactor '_register_site_routes' into smaller functions.</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#eab308">MINOR</span>
-                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">Missing input sanitization for audit log entries</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
-            </div>
-            <p class="finding-desc">User-provided data is directly inserted into audit log entries without sanitization, potentially allowing log injection attacks that could compromise audit trail integrity.</p>
-            <pre class="evidence">_log_audit(
-        "UPDATE_STATUS", mos_phi_patientId,
-        f"old={mos_oldStatus} new={mos_newStatus}",
-    )</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/services/patient_service.py:30</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> SECURITY</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement input sanitization for all data written to audit logs, removing or escaping special characters that could be used for injection</div>
+            <div class="remediation"><strong>Remediation:</strong> Add checksum verification after backup creation and maintain a backup manifest with integrity hashes. Implement periodic backup restoration tests to verify recoverability.</div>
         </div>
             </div>
         </div>
         <div class="template-section">
             <div class="template-section-header">
                 <h3>7.5 â Production and Service Provision</h3>
-                <span style="font-size:12px;color:#64748b;">7 findings</span>
-                <span class="section-status" style="background:#ef4444">FAIL</span>
+                <span style="font-size:12px;color:#64748b;">1 finding</span>
+                <span class="section-status" style="background:#10b981">PASS</span>
             </div>
             <div class="section-body">
                 <p class="section-desc">Software build, release, deployment controls.</p>
                 
         <div class="finding-card">
             <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing audit trail on site operations</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
-            </div>
-            <p class="finding-desc">Site service operations (create, update, delete) do not generate audit log entries like patient operations do. This creates an incomplete audit trail for regulatory compliance.</p>
-            <pre class="evidence">def create_site(
-    mos_siteName: str,
-    mos_principalInvestigator: str,
-    mos_location: str,
-) -> dict:</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/services/site_service.py:25</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Add _log_audit() calls to all site service operations (create_site, update_site, delete_site) similar to patient_service.py implementation</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">No data backup and recovery procedures</span>
+                <span class="severity-badge" style="background:#eab308">MINOR</span>
+                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
+                <span class="finding-title">Missing data backup integrity verification</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
             </div>
-            <p class="finding-desc">The application persists critical clinical trial data to local files but lacks backup mechanisms or recovery procedures required for data integrity assurance.</p>
-            <pre class="evidence">def persist_stores() -> None:
-    """Flush in-memory stores to JSON files for durability."""
-    _ensure_data_dir()</pre>
+            <p class="finding-desc">Backup creation function copies files but does not verify backup integrity or maintain backup metadata. This could lead to undetected backup corruption affecting data recovery capabilities.</p>
+            <pre class="evidence">def _create_backup() -> None:
+    """Copy current data files into the backups directory."""
+    mos_timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    for mos_name in ("patients.json", "sites.json", "audit.json"):
+        mos_src = os.path.join(E_DATA_DIR, mos_name)
+        if os.path.isfile(mos_src):
+            mos_dst = os.path.join(E_BACKUP_DIR, f"{mos_timestamp}_{mos_name}")
+            try:
+                shutil.copy2(mos_src, mos_dst)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:20</div>
+                <div><strong>File:</strong> src/models.py:88</div>
                 <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
                 <div><strong>Category:</strong> DATA_INTEGRITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement automated backup procedures, data integrity checks, and documented recovery processes for the data directory</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Incomplete error handling in data persistence</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
-            </div>
-            <p class="finding-desc">The persist_stores() function catches OSError but continues execution silently, potentially leading to data loss without proper notification to operators.</p>
-            <pre class="evidence">except OSError as mos_exc:
-        mos_logger.error("Failed to persist data: %s", mos_exc)</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:30</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§8.2.3</div>
-                <div><strong>Category:</strong> DATA_INTEGRITY</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Add alerting mechanism for persistence failures and implement retry logic or alternative storage to prevent data loss</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">No audit trail immutability protection</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
-            </div>
-            <p class="finding-desc">The audit log is stored as a mutable list that can be modified or deleted, lacking protection mechanisms to ensure audit trail integrity required for regulatory compliance.</p>
-            <pre class="evidence">mos_auditLog: list[dict] = []</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:14</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement audit log protection mechanisms such as cryptographic hashing, write-only access, or use of immutable storage systems</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#eab308">MINOR</span>
-                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">FUNCTION_TOO_LONG: Function '_register_patient_routes' is 71 lines (max 40)</span>
-                <span class="source-badge">Scanner</span> <span class="cap-badge">CAP-006</span>
-            </div>
-            <p class="finding-desc">Function '_register_patient_routes' is 71 lines (max 40)</p>
-            
-            <div class="finding-meta">
-                <div><strong>File:</strong> src\app.py:78</div>
-                <div><strong>Clauses:</strong> IEC 62304 IEC 62304 Â§5.5 â Software unit implementation</div>
-                <div><strong>Category:</strong> CODE_QUALITY</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Refactor '_register_patient_routes' into smaller functions.</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#eab308">MINOR</span>
-                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">FUNCTION_TOO_LONG: Function '_register_site_routes' is 65 lines (max 40)</span>
-                <span class="source-badge">Scanner</span> <span class="cap-badge">CAP-006</span>
-            </div>
-            <p class="finding-desc">Function '_register_site_routes' is 65 lines (max 40)</p>
-            
-            <div class="finding-meta">
-                <div><strong>File:</strong> src\app.py:152</div>
-                <div><strong>Clauses:</strong> IEC 62304 IEC 62304 Â§5.5 â Software unit implementation</div>
-                <div><strong>Category:</strong> CODE_QUALITY</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Refactor '_register_site_routes' into smaller functions.</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#eab308">MINOR</span>
-                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">Missing input sanitization for audit log entries</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
-            </div>
-            <p class="finding-desc">User-provided data is directly inserted into audit log entries without sanitization, potentially allowing log injection attacks that could compromise audit trail integrity.</p>
-            <pre class="evidence">_log_audit(
-        "UPDATE_STATUS", mos_phi_patientId,
-        f"old={mos_oldStatus} new={mos_newStatus}",
-    )</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/services/patient_service.py:30</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> SECURITY</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement input sanitization for all data written to audit logs, removing or escaping special characters that could be used for injection</div>
+            <div class="remediation"><strong>Remediation:</strong> Add checksum verification after backup creation and maintain a backup manifest with integrity hashes. Implement periodic backup restoration tests to verify recoverability.</div>
         </div>
             </div>
         </div>
         <div class="template-section">
             <div class="template-section-header">
                 <h3>8.2 â Monitoring and Measurement</h3>
-                <span style="font-size:12px;color:#64748b;">5 findings</span>
+                <span style="font-size:12px;color:#64748b;">3 findings</span>
                 <span class="section-status" style="background:#ef4444">FAIL</span>
             </div>
             <div class="section-body">
@@ -555,217 +248,147 @@
             <div class="finding-header">
                 <span class="severity-badge" style="background:#f97316">MAJOR</span>
                 <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing audit trail on site operations</span>
+                <span class="finding-title">Missing HIPAA audit trail for PHI access</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
             </div>
-            <p class="finding-desc">Site service operations (create, update, delete) do not generate audit log entries like patient operations do. This creates an incomplete audit trail for regulatory compliance.</p>
-            <pre class="evidence">def create_site(
-    mos_siteName: str,
-    mos_principalInvestigator: str,
-    mos_location: str,
-) -> dict:</pre>
+            <p class="finding-desc">Patient retrieval endpoints access PHI (first_name, last_name) but do not log these access events to the audit trail. HIPAA requires logging all PHI access for accountability and breach investigation purposes.</p>
+            <pre class="evidence">def get_patient_by_id(mos_phi_patientId: str) -> dict | None:
+    """Look up a single patient by ID."""
+    mos_result = mos_patientStore.get(mos_phi_patientId)
+    return mos_result</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/site_service.py:25</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
+                <div><strong>File:</strong> src/services/patient_service.py:31</div>
+                <div><strong>Clauses:</strong> HIPAA Â§164.312(b)</div>
                 <div><strong>Category:</strong> AUDIT_TRAIL</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Add _log_audit() calls to all site service operations (create_site, update_site, delete_site) similar to patient_service.py implementation</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">No data backup and recovery procedures</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
-            </div>
-            <p class="finding-desc">The application persists critical clinical trial data to local files but lacks backup mechanisms or recovery procedures required for data integrity assurance.</p>
-            <pre class="evidence">def persist_stores() -> None:
-    """Flush in-memory stores to JSON files for durability."""
-    _ensure_data_dir()</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:20</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> DATA_INTEGRITY</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement automated backup procedures, data integrity checks, and documented recovery processes for the data directory</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Incomplete error handling in data persistence</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
-            </div>
-            <p class="finding-desc">The persist_stores() function catches OSError but continues execution silently, potentially leading to data loss without proper notification to operators.</p>
-            <pre class="evidence">except OSError as mos_exc:
-        mos_logger.error("Failed to persist data: %s", mos_exc)</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:30</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§8.2.3</div>
-                <div><strong>Category:</strong> DATA_INTEGRITY</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Add alerting mechanism for persistence failures and implement retry logic or alternative storage to prevent data loss</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">No audit trail immutability protection</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
-            </div>
-            <p class="finding-desc">The audit log is stored as a mutable list that can be modified or deleted, lacking protection mechanisms to ensure audit trail integrity required for regulatory compliance.</p>
-            <pre class="evidence">mos_auditLog: list[dict] = []</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:14</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement audit log protection mechanisms such as cryptographic hashing, write-only access, or use of immutable storage systems</div>
+            <div class="remediation"><strong>Remediation:</strong> Add audit logging calls in get_patient_by_id() and get_all_patients() functions to record PHI access events with user context and timestamps.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#eab308">MINOR</span>
                 <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">Missing input sanitization for audit log entries</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+                <span class="finding-title">Missing data backup integrity verification</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
             </div>
-            <p class="finding-desc">User-provided data is directly inserted into audit log entries without sanitization, potentially allowing log injection attacks that could compromise audit trail integrity.</p>
-            <pre class="evidence">_log_audit(
-        "UPDATE_STATUS", mos_phi_patientId,
-        f"old={mos_oldStatus} new={mos_newStatus}",
-    )</pre>
+            <p class="finding-desc">Backup creation function copies files but does not verify backup integrity or maintain backup metadata. This could lead to undetected backup corruption affecting data recovery capabilities.</p>
+            <pre class="evidence">def _create_backup() -> None:
+    """Copy current data files into the backups directory."""
+    mos_timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    for mos_name in ("patients.json", "sites.json", "audit.json"):
+        mos_src = os.path.join(E_DATA_DIR, mos_name)
+        if os.path.isfile(mos_src):
+            mos_dst = os.path.join(E_BACKUP_DIR, f"{mos_timestamp}_{mos_name}")
+            try:
+                shutil.copy2(mos_src, mos_dst)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/patient_service.py:30</div>
+                <div><strong>File:</strong> src/models.py:88</div>
                 <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> SECURITY</div>
+                <div><strong>Category:</strong> DATA_INTEGRITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement input sanitization for all data written to audit logs, removing or escaping special characters that could be used for injection</div>
+            <div class="remediation"><strong>Remediation:</strong> Add checksum verification after backup creation and maintain a backup manifest with integrity hashes. Implement periodic backup restoration tests to verify recoverability.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#eab308">MINOR</span>
+                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
+                <span class="finding-title">Insufficient access control logging granularity</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+            </div>
+            <p class="finding-desc">Authentication failures are logged but authorization denials only log the role mismatch without capturing the specific resource or action attempted. This limits security incident investigation capabilities.</p>
+            <pre class="evidence">if mos_currentRole not in mos_allowedRoles:
+    mos_logger.warning(
+        "Authorization denied: role=%s required=%s path=%s",
+        mos_currentRole, mos_allowedRoles, request.path,
+    )
+    return jsonify({"error": E_FORBIDDEN_MSG}), 403</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/utils/auth.py:58</div>
+                <div><strong>Clauses:</strong> ISO 27001 A.9.4.2</div>
+                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Enhance authorization logging to include user identification, requested resource IDs, specific action attempted, and client IP address for complete audit trail.</div>
         </div>
             </div>
         </div>
         <div class="template-section">
             <div class="template-section-header">
                 <h3>8.5 â Improvement (CAPA)</h3>
-                <span style="font-size:12px;color:#64748b;">5 findings</span>
-                <span class="section-status" style="background:#ef4444">FAIL</span>
+                <span style="font-size:12px;color:#64748b;">1 finding</span>
+                <span class="section-status" style="background:#10b981">PASS</span>
             </div>
             <div class="section-body">
                 <p class="section-desc">Corrective and preventive actions. Maps critical/major findings to CAPA triggers.</p>
                 
         <div class="finding-card">
             <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing audit trail on site operations</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
-            </div>
-            <p class="finding-desc">Site service operations (create, update, delete) do not generate audit log entries like patient operations do. This creates an incomplete audit trail for regulatory compliance.</p>
-            <pre class="evidence">def create_site(
-    mos_siteName: str,
-    mos_principalInvestigator: str,
-    mos_location: str,
-) -> dict:</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/services/site_service.py:25</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Add _log_audit() calls to all site service operations (create_site, update_site, delete_site) similar to patient_service.py implementation</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">No data backup and recovery procedures</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
-            </div>
-            <p class="finding-desc">The application persists critical clinical trial data to local files but lacks backup mechanisms or recovery procedures required for data integrity assurance.</p>
-            <pre class="evidence">def persist_stores() -> None:
-    """Flush in-memory stores to JSON files for durability."""
-    _ensure_data_dir()</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:20</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> DATA_INTEGRITY</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement automated backup procedures, data integrity checks, and documented recovery processes for the data directory</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Incomplete error handling in data persistence</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
-            </div>
-            <p class="finding-desc">The persist_stores() function catches OSError but continues execution silently, potentially leading to data loss without proper notification to operators.</p>
-            <pre class="evidence">except OSError as mos_exc:
-        mos_logger.error("Failed to persist data: %s", mos_exc)</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:30</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§8.2.3</div>
-                <div><strong>Category:</strong> DATA_INTEGRITY</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Add alerting mechanism for persistence failures and implement retry logic or alternative storage to prevent data loss</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">No audit trail immutability protection</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
-            </div>
-            <p class="finding-desc">The audit log is stored as a mutable list that can be modified or deleted, lacking protection mechanisms to ensure audit trail integrity required for regulatory compliance.</p>
-            <pre class="evidence">mos_auditLog: list[dict] = []</pre>
-            <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:14</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
-            </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement audit log protection mechanisms such as cryptographic hashing, write-only access, or use of immutable storage systems</div>
-        </div>
-        <div class="finding-card">
-            <div class="finding-header">
                 <span class="severity-badge" style="background:#eab308">MINOR</span>
                 <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">Missing input sanitization for audit log entries</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+                <span class="finding-title">Missing data backup integrity verification</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
             </div>
-            <p class="finding-desc">User-provided data is directly inserted into audit log entries without sanitization, potentially allowing log injection attacks that could compromise audit trail integrity.</p>
-            <pre class="evidence">_log_audit(
-        "UPDATE_STATUS", mos_phi_patientId,
-        f"old={mos_oldStatus} new={mos_newStatus}",
-    )</pre>
+            <p class="finding-desc">Backup creation function copies files but does not verify backup integrity or maintain backup metadata. This could lead to undetected backup corruption affecting data recovery capabilities.</p>
+            <pre class="evidence">def _create_backup() -> None:
+    """Copy current data files into the backups directory."""
+    mos_timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    for mos_name in ("patients.json", "sites.json", "audit.json"):
+        mos_src = os.path.join(E_DATA_DIR, mos_name)
+        if os.path.isfile(mos_src):
+            mos_dst = os.path.join(E_BACKUP_DIR, f"{mos_timestamp}_{mos_name}")
+            try:
+                shutil.copy2(mos_src, mos_dst)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/patient_service.py:30</div>
+                <div><strong>File:</strong> src/models.py:88</div>
                 <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> SECURITY</div>
+                <div><strong>Category:</strong> DATA_INTEGRITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement input sanitization for all data written to audit logs, removing or escaping special characters that could be used for injection</div>
+            <div class="remediation"><strong>Remediation:</strong> Add checksum verification after backup creation and maintain a backup manifest with integrity hashes. Implement periodic backup restoration tests to verify recoverability.</div>
         </div>
             </div>
         </div>
         <div class="template-section">
             <div class="template-section-header">
                 <h3>Other Findings</h3>
-                <span style="font-size:12px;color:#64748b;">1 finding</span>
+                <span style="font-size:12px;color:#64748b;">2 findings</span>
             </div>
             <div class="section-body">
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#ef4444">CRITICAL</span>
                 <span class="risk-badge" style="background:#ef4444">UNACCEPTABLE</span>
-                <span class="finding-title">PHI data persistence without encryption</span>
+                <span class="finding-title">Weak encryption implementation for PHI</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-034</span>
             </div>
-            <p class="finding-desc">Patient records containing PHI (first_name, last_name) are persisted to JSON files in plaintext without encryption. This violates PHI protection requirements.</p>
-            <pre class="evidence">with open(mos_patientPath, "w", encoding="utf-8") as mos_fh:
-            json.dump(mos_patientStore, mos_fh, indent=2)</pre>
+            <p class="finding-desc">PHI encryption uses XOR cipher which is cryptographically weak and reversible through frequency analysis. This does not meet HIPAA's addressable standard for encryption of PHI.</p>
+            <pre class="evidence">def encrypt_value(mos_plaintext: str) -> str:
+    """XOR-encrypt a string and return base64 (for demo; use AES in production)."""
+    mos_key = _get_encryption_key()
+    mos_encrypted = bytes(
+        mos_key[i % len(mos_key)] ^ b for i, b in enumerate(mos_plaintext.encode("utf-8"))
+    )</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:23</div>
+                <div><strong>File:</strong> src/models.py:34</div>
                 <div><strong>Clauses:</strong> HIPAA Â§164.312(a)(2)(iv)</div>
                 <div><strong>Category:</strong> PHI_PRIVACY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement encryption for PHI data before writing to disk, or use a compliant database with built-in encryption at rest</div>
+            <div class="remediation"><strong>Remediation:</strong> Replace XOR encryption with AES-256 in GCM mode or another FIPS 140-2 approved encryption algorithm. Implement proper key management with key rotation capabilities.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">PHI exposed in API route parameter</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-034</span>
+            </div>
+            <p class="finding-desc">Patient ID appears to contain PHI based on variable naming (mos_phi_patientId) and is exposed in URL path, potentially logging PHI in web server access logs.</p>
+            <pre class="evidence">@mos_app.route("/api/patients/<mos_phi_patientId>", methods=["GET"])
+@require_auth
+def mos_getPatient(mos_phi_patientId):</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:77</div>
+                <div><strong>Clauses:</strong> HIPAA Â§164.514(b)</div>
+                <div><strong>Category:</strong> PHI_PRIVACY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Use non-PHI patient identifiers in API URLs. Implement a mapping between internal PHI-containing IDs and external anonymized identifiers for API exposure.</div>
         </div></div>
         </div>
 
@@ -773,7 +396,7 @@
 <ul style="font-size:13px;color:#475569;"><li>None</li></ul>
 
 <div class="footer">
-    <p>Generated by Atlas Compliance Agent v1.2.0 | Schema v1.0.0 | Template: iso_13485 | 84869ms</p>
+    <p>Generated by Atlas Compliance Agent v1.2.0 | Schema v1.0.0 | Template: iso_13485 | 37905ms</p>
     <p>This report is machine-generated and requires authorized review before use in regulatory submissions.</p>
 </div>
 </body>

@@ -1,15 +1,15 @@
 """
 Patient CRUD service -- manages clinical trial patients.
 
-All operations are audit-logged with user context, timestamps,
-and hash-chained immutability.
+All operations including PHI reads are audit-logged with user context,
+timestamps, client IP, and hash-chained immutability.
 """
 
 import logging
 import uuid
 from datetime import datetime, timezone
 
-from flask import g
+from flask import g, request
 
 from src.models import (
     mos_patientStore,
@@ -26,25 +26,32 @@ mos_logger = logging.getLogger(__name__)
 def _log_audit(mos_action: str, mos_resourceId: str, mos_details: str = "") -> None:
     """Append an immutable audit entry for a patient operation."""
     mos_userId = getattr(g, "user_role", "system")
+    mos_clientIp = request.remote_addr if request else "unknown"
     append_audit_entry({
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "user": mos_userId,
+        "client_ip": mos_clientIp,
         "action": mos_action,
         "resource_type": "patient",
         "resource_id": mos_resourceId,
         "details": mos_details,
     })
-    mos_logger.info("AUDIT: %s %s by %s", mos_action, mos_resourceId, mos_userId)
+    mos_logger.info(
+        "AUDIT: %s %s by %s from %s",
+        mos_action, mos_resourceId, mos_userId, mos_clientIp,
+    )
 
 
 def get_all_patients() -> list[dict]:
-    """Return all patients as a list."""
+    """Return all patients as a list (logged as PHI access)."""
+    _log_audit("PHI_ACCESS_LIST", "all", "list all patients")
     mos_patientList = list(mos_patientStore.values())
     return mos_patientList
 
 
 def get_patient_by_id(mos_phi_patientId: str) -> dict | None:
-    """Look up a single patient by ID."""
+    """Look up a single patient by ID (logged as PHI access)."""
+    _log_audit("PHI_ACCESS_READ", mos_phi_patientId, "read patient record")
     mos_result = mos_patientStore.get(mos_phi_patientId)
     return mos_result
 
@@ -106,7 +113,8 @@ def delete_patient(mos_phi_patientId: str) -> bool:
 
 
 def search_patients_by_site(mos_siteId: str) -> list[dict]:
-    """Return all patients enrolled at a given site."""
+    """Return all patients enrolled at a given site (logged as PHI access)."""
+    _log_audit("PHI_ACCESS_SEARCH", mos_siteId, "search patients by site")
     mos_results = []
     for mos_patient in mos_patientStore.values():
         if mos_patient.get("site_id") == mos_siteId:
