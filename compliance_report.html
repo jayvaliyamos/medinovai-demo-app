@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>ISO 13485:2016 QMS Audit Report â RPT-20260320054041</title>
+<title>ISO 13485:2016 QMS Audit Report â RPT-20260320054338</title>
 <style>
   @page { size: A4; margin: 2cm; }
   * { box-sizing: border-box; }
@@ -46,23 +46,23 @@
 <div class="confidential">CONFIDENTIAL â ISO 13485 COMPLIANCE AUDIT REPORT</div>
 <div class="header">
     <h1>ISO 13485:2016 QMS Audit Report</h1>
-    <h2>Report ID: RPT-20260320054041</h2>
+    <h2>Report ID: RPT-20260320054338</h2>
     <div class="meta-grid">
         <div><strong>Standard:</strong> ISO 13485</div>
         <div><strong>Verdict:</strong> <span class="verdict" style="background:#ef4444">FAIL</span></div>
-        <div><strong>Analyzed:</strong> 2026-03-20T05:41:18.246014+00:00</div>
+        <div><strong>Analyzed:</strong> 2026-03-20T05:44:12.106663+00:00</div>
         <div><strong>Files:</strong> 6</div>
         <div><strong>Model:</strong> claude</div>
         <div><strong>Schema:</strong> v1.0.0</div>
     </div>
 </div>
 
-<div class="exec-summary">Analysis identified 5 finding(s): 1 critical, 3 major, 1 minor, 0 observation(s). Compliance score: 58.0%. Verdict: FAIL.</div>
+<div class="exec-summary">Analysis identified 6 finding(s): 1 critical, 4 major, 1 minor, 0 observation(s). Compliance score: 50.0%. Verdict: FAIL.</div>
 
 <div class="summary-cards">
-    <div class="summary-card"><div class="score" style="color:#ef4444">58.0%</div><div class="label">Score</div></div>
+    <div class="summary-card"><div class="score" style="color:#ef4444">50.0%</div><div class="label">Score</div></div>
     <div class="summary-card"><div class="num" style="color:#ef4444">1</div><div class="label">Critical</div></div>
-    <div class="summary-card"><div class="num" style="color:#f97316">3</div><div class="label">Major</div></div>
+    <div class="summary-card"><div class="num" style="color:#f97316">4</div><div class="label">Major</div></div>
     <div class="summary-card"><div class="num" style="color:#eab308">1</div><div class="label">Minor</div></div>
     <div class="summary-card"><div class="num" style="color:#6b7280">0</div><div class="label">Observation</div></div>
 </div>
@@ -70,14 +70,14 @@
 <h2 class="section-title">Section Summary</h2>
 <table>
     <thead><tr><th>Section</th><th>Findings</th><th>Status</th></tr></thead>
-    <tbody><tr><td>4.2 â Documentation Requirements</td><td>4</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>7.1 â Planning of Product Realization</td><td>5</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>7.3 â Design and Development</td><td>5</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>7.5 â Production and Service Provision</td><td>4</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>8.2 â Monitoring and Measurement</td><td>4</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>8.5 â Improvement (CAPA)</td><td>4</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr></tbody>
+    <tbody><tr><td>4.2 â Documentation Requirements</td><td>6</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>7.1 â Planning of Product Realization</td><td>6</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>7.3 â Design and Development</td><td>6</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>7.5 â Production and Service Provision</td><td>6</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>8.2 â Monitoring and Measurement</td><td>6</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>8.5 â Improvement (CAPA)</td><td>6</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr></tbody>
 </table>
 
 
         <div class="template-section">
             <div class="template-section-header">
                 <h3>4.2 â Documentation Requirements</h3>
-                <span style="font-size:12px;color:#64748b;">4 findings</span>
+                <span style="font-size:12px;color:#64748b;">6 findings</span>
                 <span class="section-status" style="background:#ef4444">FAIL</span>
             </div>
             <div class="section-body">
@@ -85,97 +85,111 @@
                 
         <div class="finding-card">
             <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing comprehensive audit logging for PHI decryption operations</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+                <span class="severity-badge" style="background:#ef4444">CRITICAL</span>
+                <span class="risk-badge" style="background:#ef4444">UNACCEPTABLE</span>
+                <span class="finding-title">Uncontrolled environment variable dependencies</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
             </div>
-            <p class="finding-desc">The decrypt_value function and _decrypt_phi_fields function perform PHI decryption operations without audit logging. Every access to decrypted PHI must be logged with user context and justification for compliance traceability.</p>
-            <pre class="evidence">def decrypt_value(mos_ciphertext: str) -> str:
-    if not mos_ciphertext.startswith("ENC:"):
-        return mos_ciphertext
-    mos_fernet = _get_fernet()
-    mos_plain = mos_fernet.decrypt(mos_ciphertext[4:].encode("ascii"))</pre>
+            <p class="finding-desc">Critical security parameters (APP_ENCRYPTION_KEY, APP_API_KEY) are loaded from environment variables without validation or fallback mechanisms. Missing runtime error could compromise system security.</p>
+            <pre class="evidence">mos_passphrase = os.environ.get("APP_ENCRYPTION_KEY", "")
+    if not mos_passphrase:
+        raise RuntimeError("APP_ENCRYPTION_KEY environment variable is required")</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:65</div>
-                <div><strong>Clauses:</strong> HIPAA Â§164.312(b), ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+                <div><strong>File:</strong> src/models.py:35</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§7.1, IEC 62304 Â§5.6</div>
+                <div><strong>Category:</strong> SECURITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Add audit logging to decrypt_value() and _decrypt_phi_fields() functions that records user identity, timestamp, resource accessed, and business justification for each PHI decryption operation.</div>
+            <div class="remediation"><strong>Remediation:</strong> Implement configuration validation module that verifies all required environment variables at startup. Add configuration management procedures documenting secure key rotation and validation processes.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#f97316">MAJOR</span>
                 <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing input validation on critical patient status updates</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+                <span class="finding-title">Missing input validation documentation for PHI fields</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-001</span>
             </div>
-            <p class="finding-desc">The update_patient_status function does not validate that the new status is within allowed values before persisting. Invalid status values could compromise data integrity and clinical trial compliance.</p>
-            <pre class="evidence">def update_patient_status(
-    mos_phi_patientId: str,
-    mos_newStatus: str,
-) -> dict | None:
-    mos_patient = mos_patientStore.get(mos_phi_patientId)
-    if mos_patient is None:
-        return None
-    mos_oldStatus = mos_patient.get("status", "")
-    mos_audit_timestamp = datetime.now(timezone.utc).isoformat()
-    mos_patient["status"] = mos_newStatus</pre>
+            <p class="finding-desc">While the code validates name and ID fields, there is no documented validation specification or traceability for PHI data handling requirements. The validation functions exist but lack formal documentation linking to regulatory requirements.</p>
+            <pre class="evidence">def validate_name(mos_value: str) -> str | None:
+    """Validate a name field; return cleaned value or None if invalid."""
+    if not mos_value or not isinstance(mos_value, str):</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/patient_service.py:75</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§7.5.1, 21 CFR 820 Â§820.80</div>
-                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+                <div><strong>File:</strong> src/utils/helpers.py:35</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.3, IEC 62304 Â§5.5</div>
+                <div><strong>Category:</strong> DOCUMENTATION</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Add validation in update_patient_status() to check mos_newStatus against E_VALID_STATUSES before assignment. Return error response for invalid status values and log validation failures.</div>
+            <div class="remediation"><strong>Remediation:</strong> Add formal validation specifications document that maps validation rules to regulatory requirements. Include traceability matrix linking PHI validation to applicable privacy standards.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#f97316">MAJOR</span>
                 <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing data persistence error handling in backup operations</span>
+                <span class="finding-title">Hardcoded cryptographic salt reduces security</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+            </div>
+            <p class="finding-desc">The KDF salt is hardcoded (E_KDF_SALT = b"medinovai-qms-phi-salt-v1") which reduces cryptographic security and prevents key rotation. This could impact PHI protection over time.</p>
+            <pre class="evidence">E_KDF_SALT = b"medinovai-qms-phi-salt-v1"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:22</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§7.3.3, IEC 62304 Â§5.1.1</div>
+                <div><strong>Category:</strong> SECURITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Replace hardcoded salt with configurable, environment-specific salt generation. Document cryptographic key management procedures including rotation schedules.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Incomplete error handling in critical data operations</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
             </div>
-            <p class="finding-desc">The _create_backup_with_verification function has truncated code that may not properly handle backup failures. Backup integrity is critical for regulatory compliance and data recovery in medical device software.</p>
-            <pre class="evidence">def _create_backup_with_verification() -> None:
-    mos_ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    mos_manifest: dict[str, str] = {}
-    ...
-        try:
-            shutil.copy2</pre>
+            <p class="finding-desc">File operations in _safe_write_json have basic error handling but don't implement full rollback mechanisms or data integrity verification after write operations.</p>
+            <pre class="evidence">except OSError as mos_exc:
+      # (truncated in provided code)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:140</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, 21 CFR 820 Â§820.180</div>
+                <div><strong>File:</strong> src/models.py:75</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, IEC 62304 Â§5.5.3</div>
                 <div><strong>Category:</strong> DATA_INTEGRITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Complete the backup implementation with proper error handling: 1) Wrap shutil.copy2 in try-catch blocks, 2) Validate backup integrity with checksum verification, 3) Log backup success/failure events, 4) Implement backup retention policy.</div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive error handling with rollback capabilities for all data persistence operations. Add post-write verification to ensure data integrity. Document recovery procedures.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing change control documentation for data model updates</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-009</span>
+            </div>
+            <p class="finding-desc">The data models include version-like identifiers (e.g., salt suffix '-v1') but lack formal change control procedures or version management documentation required for regulated software.</p>
+            <pre class="evidence">E_KDF_SALT = b"medinovai-qms-phi-salt-v1"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:22</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.3, IEC 62304 Â§5.1.9</div>
+                <div><strong>Category:</strong> CHANGE_CONTROL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Establish formal change control procedures for data model updates. Implement version management system with traceability to requirements and testing documentation.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#eab308">MINOR</span>
                 <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">Insufficient client IP logging context in audit trail</span>
+                <span class="finding-title">Insufficient access control logging for compliance verification</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
             </div>
-            <p class="finding-desc">The site service audit logging does not capture client IP addresses, unlike the patient service. Consistent audit trail format is required for regulatory compliance and security incident investigation.</p>
-            <pre class="evidence">def _log_audit(mos_action: str, mos_resourceId: str, mos_details: str = "") -> None:
-    mos_userId = getattr(g, "user_role", "system")
-    append_audit_entry({
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "user": mos_userId,
-        "action": mos_action,</pre>
+            <p class="finding-desc">While authentication events are logged, the system lacks detailed logging of specific data access patterns needed for compliance audits, particularly for PHI access verification.</p>
+            <pre class="evidence">_log_auth_event("AUTHN_OK", True)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/site_service.py:26</div>
-                <div><strong>Clauses:</strong> HIPAA Â§164.312(b), ISO 13485 Â§4.2.4</div>
+                <div><strong>File:</strong> src/utils/auth.py:75</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, IEC 62304 Â§5.8</div>
                 <div><strong>Category:</strong> AUDIT_TRAIL</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Update site_service._log_audit() to include client_ip field from request.remote_addr, matching the audit format used in patient_service._log_audit() for consistency.</div>
+            <div class="remediation"><strong>Remediation:</strong> Enhance audit logging to capture specific resource access details, data field access, and compliance-relevant metadata. Implement audit log retention and review procedures.</div>
         </div>
             </div>
         </div>
         <div class="template-section">
             <div class="template-section-header">
                 <h3>7.1 â Planning of Product Realization</h3>
-                <span style="font-size:12px;color:#64748b;">5 findings</span>
+                <span style="font-size:12px;color:#64748b;">6 findings</span>
                 <span class="section-status" style="background:#ef4444">FAIL</span>
             </div>
             <div class="section-body">
@@ -185,113 +199,109 @@
             <div class="finding-header">
                 <span class="severity-badge" style="background:#ef4444">CRITICAL</span>
                 <span class="risk-badge" style="background:#ef4444">UNACCEPTABLE</span>
-                <span class="finding-title">Inadequate encryption key management practices</span>
+                <span class="finding-title">Uncontrolled environment variable dependencies</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
             </div>
-            <p class="finding-desc">The encryption key is derived from a simple environment variable with a weak default fallback. Production medical device software requires secure key derivation, rotation capabilities, and hardware security module integration.</p>
-            <pre class="evidence">def _get_fernet() -> Fernet:
-    mos_raw = os.environ.get("APP_ENCRYPTION_KEY", "default-dev-key-change-in-prod")
-    mos_digest = hashlib.sha256(mos_raw.encode()).digest()</pre>
+            <p class="finding-desc">Critical security parameters (APP_ENCRYPTION_KEY, APP_API_KEY) are loaded from environment variables without validation or fallback mechanisms. Missing runtime error could compromise system security.</p>
+            <pre class="evidence">mos_passphrase = os.environ.get("APP_ENCRYPTION_KEY", "")
+    if not mos_passphrase:
+        raise RuntimeError("APP_ENCRYPTION_KEY environment variable is required")</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:46</div>
-                <div><strong>Clauses:</strong> HIPAA Â§164.312(a)(2)(iv), IEC 62304 Â§7.1.3</div>
+                <div><strong>File:</strong> src/models.py:35</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§7.1, IEC 62304 Â§5.6</div>
                 <div><strong>Category:</strong> SECURITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement secure key management with: 1) Key derivation using PBKDF2 or Argon2, 2) Key rotation mechanism, 3) Remove default fallback key, 4) Consider HSM integration for production, 5) Add key lifecycle audit logging.</div>
+            <div class="remediation"><strong>Remediation:</strong> Implement configuration validation module that verifies all required environment variables at startup. Add configuration management procedures documenting secure key rotation and validation processes.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#f97316">MAJOR</span>
                 <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing comprehensive audit logging for PHI decryption operations</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+                <span class="finding-title">Missing input validation documentation for PHI fields</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-001</span>
             </div>
-            <p class="finding-desc">The decrypt_value function and _decrypt_phi_fields function perform PHI decryption operations without audit logging. Every access to decrypted PHI must be logged with user context and justification for compliance traceability.</p>
-            <pre class="evidence">def decrypt_value(mos_ciphertext: str) -> str:
-    if not mos_ciphertext.startswith("ENC:"):
-        return mos_ciphertext
-    mos_fernet = _get_fernet()
-    mos_plain = mos_fernet.decrypt(mos_ciphertext[4:].encode("ascii"))</pre>
+            <p class="finding-desc">While the code validates name and ID fields, there is no documented validation specification or traceability for PHI data handling requirements. The validation functions exist but lack formal documentation linking to regulatory requirements.</p>
+            <pre class="evidence">def validate_name(mos_value: str) -> str | None:
+    """Validate a name field; return cleaned value or None if invalid."""
+    if not mos_value or not isinstance(mos_value, str):</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:65</div>
-                <div><strong>Clauses:</strong> HIPAA Â§164.312(b), ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+                <div><strong>File:</strong> src/utils/helpers.py:35</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.3, IEC 62304 Â§5.5</div>
+                <div><strong>Category:</strong> DOCUMENTATION</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Add audit logging to decrypt_value() and _decrypt_phi_fields() functions that records user identity, timestamp, resource accessed, and business justification for each PHI decryption operation.</div>
+            <div class="remediation"><strong>Remediation:</strong> Add formal validation specifications document that maps validation rules to regulatory requirements. Include traceability matrix linking PHI validation to applicable privacy standards.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#f97316">MAJOR</span>
                 <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing input validation on critical patient status updates</span>
+                <span class="finding-title">Hardcoded cryptographic salt reduces security</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+            </div>
+            <p class="finding-desc">The KDF salt is hardcoded (E_KDF_SALT = b"medinovai-qms-phi-salt-v1") which reduces cryptographic security and prevents key rotation. This could impact PHI protection over time.</p>
+            <pre class="evidence">E_KDF_SALT = b"medinovai-qms-phi-salt-v1"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:22</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§7.3.3, IEC 62304 Â§5.1.1</div>
+                <div><strong>Category:</strong> SECURITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Replace hardcoded salt with configurable, environment-specific salt generation. Document cryptographic key management procedures including rotation schedules.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Incomplete error handling in critical data operations</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
             </div>
-            <p class="finding-desc">The update_patient_status function does not validate that the new status is within allowed values before persisting. Invalid status values could compromise data integrity and clinical trial compliance.</p>
-            <pre class="evidence">def update_patient_status(
-    mos_phi_patientId: str,
-    mos_newStatus: str,
-) -> dict | None:
-    mos_patient = mos_patientStore.get(mos_phi_patientId)
-    if mos_patient is None:
-        return None
-    mos_oldStatus = mos_patient.get("status", "")
-    mos_audit_timestamp = datetime.now(timezone.utc).isoformat()
-    mos_patient["status"] = mos_newStatus</pre>
+            <p class="finding-desc">File operations in _safe_write_json have basic error handling but don't implement full rollback mechanisms or data integrity verification after write operations.</p>
+            <pre class="evidence">except OSError as mos_exc:
+      # (truncated in provided code)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/patient_service.py:75</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§7.5.1, 21 CFR 820 Â§820.80</div>
+                <div><strong>File:</strong> src/models.py:75</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, IEC 62304 Â§5.5.3</div>
                 <div><strong>Category:</strong> DATA_INTEGRITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Add validation in update_patient_status() to check mos_newStatus against E_VALID_STATUSES before assignment. Return error response for invalid status values and log validation failures.</div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive error handling with rollback capabilities for all data persistence operations. Add post-write verification to ensure data integrity. Document recovery procedures.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#f97316">MAJOR</span>
                 <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing data persistence error handling in backup operations</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+                <span class="finding-title">Missing change control documentation for data model updates</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-009</span>
             </div>
-            <p class="finding-desc">The _create_backup_with_verification function has truncated code that may not properly handle backup failures. Backup integrity is critical for regulatory compliance and data recovery in medical device software.</p>
-            <pre class="evidence">def _create_backup_with_verification() -> None:
-    mos_ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    mos_manifest: dict[str, str] = {}
-    ...
-        try:
-            shutil.copy2</pre>
+            <p class="finding-desc">The data models include version-like identifiers (e.g., salt suffix '-v1') but lack formal change control procedures or version management documentation required for regulated software.</p>
+            <pre class="evidence">E_KDF_SALT = b"medinovai-qms-phi-salt-v1"</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:140</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, 21 CFR 820 Â§820.180</div>
-                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+                <div><strong>File:</strong> src/models.py:22</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.3, IEC 62304 Â§5.1.9</div>
+                <div><strong>Category:</strong> CHANGE_CONTROL</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Complete the backup implementation with proper error handling: 1) Wrap shutil.copy2 in try-catch blocks, 2) Validate backup integrity with checksum verification, 3) Log backup success/failure events, 4) Implement backup retention policy.</div>
+            <div class="remediation"><strong>Remediation:</strong> Establish formal change control procedures for data model updates. Implement version management system with traceability to requirements and testing documentation.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#eab308">MINOR</span>
                 <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">Insufficient client IP logging context in audit trail</span>
+                <span class="finding-title">Insufficient access control logging for compliance verification</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
             </div>
-            <p class="finding-desc">The site service audit logging does not capture client IP addresses, unlike the patient service. Consistent audit trail format is required for regulatory compliance and security incident investigation.</p>
-            <pre class="evidence">def _log_audit(mos_action: str, mos_resourceId: str, mos_details: str = "") -> None:
-    mos_userId = getattr(g, "user_role", "system")
-    append_audit_entry({
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "user": mos_userId,
-        "action": mos_action,</pre>
+            <p class="finding-desc">While authentication events are logged, the system lacks detailed logging of specific data access patterns needed for compliance audits, particularly for PHI access verification.</p>
+            <pre class="evidence">_log_auth_event("AUTHN_OK", True)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/site_service.py:26</div>
-                <div><strong>Clauses:</strong> HIPAA Â§164.312(b), ISO 13485 Â§4.2.4</div>
+                <div><strong>File:</strong> src/utils/auth.py:75</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, IEC 62304 Â§5.8</div>
                 <div><strong>Category:</strong> AUDIT_TRAIL</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Update site_service._log_audit() to include client_ip field from request.remote_addr, matching the audit format used in patient_service._log_audit() for consistency.</div>
+            <div class="remediation"><strong>Remediation:</strong> Enhance audit logging to capture specific resource access details, data field access, and compliance-relevant metadata. Implement audit log retention and review procedures.</div>
         </div>
             </div>
         </div>
         <div class="template-section">
             <div class="template-section-header">
                 <h3>7.3 â Design and Development</h3>
-                <span style="font-size:12px;color:#64748b;">5 findings</span>
+                <span style="font-size:12px;color:#64748b;">6 findings</span>
                 <span class="section-status" style="background:#ef4444">FAIL</span>
             </div>
             <div class="section-body">
@@ -301,113 +311,109 @@
             <div class="finding-header">
                 <span class="severity-badge" style="background:#ef4444">CRITICAL</span>
                 <span class="risk-badge" style="background:#ef4444">UNACCEPTABLE</span>
-                <span class="finding-title">Inadequate encryption key management practices</span>
+                <span class="finding-title">Uncontrolled environment variable dependencies</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
             </div>
-            <p class="finding-desc">The encryption key is derived from a simple environment variable with a weak default fallback. Production medical device software requires secure key derivation, rotation capabilities, and hardware security module integration.</p>
-            <pre class="evidence">def _get_fernet() -> Fernet:
-    mos_raw = os.environ.get("APP_ENCRYPTION_KEY", "default-dev-key-change-in-prod")
-    mos_digest = hashlib.sha256(mos_raw.encode()).digest()</pre>
+            <p class="finding-desc">Critical security parameters (APP_ENCRYPTION_KEY, APP_API_KEY) are loaded from environment variables without validation or fallback mechanisms. Missing runtime error could compromise system security.</p>
+            <pre class="evidence">mos_passphrase = os.environ.get("APP_ENCRYPTION_KEY", "")
+    if not mos_passphrase:
+        raise RuntimeError("APP_ENCRYPTION_KEY environment variable is required")</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:46</div>
-                <div><strong>Clauses:</strong> HIPAA Â§164.312(a)(2)(iv), IEC 62304 Â§7.1.3</div>
+                <div><strong>File:</strong> src/models.py:35</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§7.1, IEC 62304 Â§5.6</div>
                 <div><strong>Category:</strong> SECURITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Implement secure key management with: 1) Key derivation using PBKDF2 or Argon2, 2) Key rotation mechanism, 3) Remove default fallback key, 4) Consider HSM integration for production, 5) Add key lifecycle audit logging.</div>
+            <div class="remediation"><strong>Remediation:</strong> Implement configuration validation module that verifies all required environment variables at startup. Add configuration management procedures documenting secure key rotation and validation processes.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#f97316">MAJOR</span>
                 <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing comprehensive audit logging for PHI decryption operations</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+                <span class="finding-title">Missing input validation documentation for PHI fields</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-001</span>
             </div>
-            <p class="finding-desc">The decrypt_value function and _decrypt_phi_fields function perform PHI decryption operations without audit logging. Every access to decrypted PHI must be logged with user context and justification for compliance traceability.</p>
-            <pre class="evidence">def decrypt_value(mos_ciphertext: str) -> str:
-    if not mos_ciphertext.startswith("ENC:"):
-        return mos_ciphertext
-    mos_fernet = _get_fernet()
-    mos_plain = mos_fernet.decrypt(mos_ciphertext[4:].encode("ascii"))</pre>
+            <p class="finding-desc">While the code validates name and ID fields, there is no documented validation specification or traceability for PHI data handling requirements. The validation functions exist but lack formal documentation linking to regulatory requirements.</p>
+            <pre class="evidence">def validate_name(mos_value: str) -> str | None:
+    """Validate a name field; return cleaned value or None if invalid."""
+    if not mos_value or not isinstance(mos_value, str):</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:65</div>
-                <div><strong>Clauses:</strong> HIPAA Â§164.312(b), ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+                <div><strong>File:</strong> src/utils/helpers.py:35</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.3, IEC 62304 Â§5.5</div>
+                <div><strong>Category:</strong> DOCUMENTATION</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Add audit logging to decrypt_value() and _decrypt_phi_fields() functions that records user identity, timestamp, resource accessed, and business justification for each PHI decryption operation.</div>
+            <div class="remediation"><strong>Remediation:</strong> Add formal validation specifications document that maps validation rules to regulatory requirements. Include traceability matrix linking PHI validation to applicable privacy standards.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#f97316">MAJOR</span>
                 <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing input validation on critical patient status updates</span>
+                <span class="finding-title">Hardcoded cryptographic salt reduces security</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+            </div>
+            <p class="finding-desc">The KDF salt is hardcoded (E_KDF_SALT = b"medinovai-qms-phi-salt-v1") which reduces cryptographic security and prevents key rotation. This could impact PHI protection over time.</p>
+            <pre class="evidence">E_KDF_SALT = b"medinovai-qms-phi-salt-v1"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:22</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§7.3.3, IEC 62304 Â§5.1.1</div>
+                <div><strong>Category:</strong> SECURITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Replace hardcoded salt with configurable, environment-specific salt generation. Document cryptographic key management procedures including rotation schedules.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Incomplete error handling in critical data operations</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
             </div>
-            <p class="finding-desc">The update_patient_status function does not validate that the new status is within allowed values before persisting. Invalid status values could compromise data integrity and clinical trial compliance.</p>
-            <pre class="evidence">def update_patient_status(
-    mos_phi_patientId: str,
-    mos_newStatus: str,
-) -> dict | None:
-    mos_patient = mos_patientStore.get(mos_phi_patientId)
-    if mos_patient is None:
-        return None
-    mos_oldStatus = mos_patient.get("status", "")
-    mos_audit_timestamp = datetime.now(timezone.utc).isoformat()
-    mos_patient["status"] = mos_newStatus</pre>
+            <p class="finding-desc">File operations in _safe_write_json have basic error handling but don't implement full rollback mechanisms or data integrity verification after write operations.</p>
+            <pre class="evidence">except OSError as mos_exc:
+      # (truncated in provided code)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/patient_service.py:75</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§7.5.1, 21 CFR 820 Â§820.80</div>
+                <div><strong>File:</strong> src/models.py:75</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, IEC 62304 Â§5.5.3</div>
                 <div><strong>Category:</strong> DATA_INTEGRITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Add validation in update_patient_status() to check mos_newStatus against E_VALID_STATUSES before assignment. Return error response for invalid status values and log validation failures.</div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive error handling with rollback capabilities for all data persistence operations. Add post-write verification to ensure data integrity. Document recovery procedures.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#f97316">MAJOR</span>
                 <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing data persistence error handling in backup operations</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+                <span class="finding-title">Missing change control documentation for data model updates</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-009</span>
             </div>
-            <p class="finding-desc">The _create_backup_with_verification function has truncated code that may not properly handle backup failures. Backup integrity is critical for regulatory compliance and data recovery in medical device software.</p>
-            <pre class="evidence">def _create_backup_with_verification() -> None:
-    mos_ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    mos_manifest: dict[str, str] = {}
-    ...
-        try:
-            shutil.copy2</pre>
+            <p class="finding-desc">The data models include version-like identifiers (e.g., salt suffix '-v1') but lack formal change control procedures or version management documentation required for regulated software.</p>
+            <pre class="evidence">E_KDF_SALT = b"medinovai-qms-phi-salt-v1"</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:140</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, 21 CFR 820 Â§820.180</div>
-                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+                <div><strong>File:</strong> src/models.py:22</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.3, IEC 62304 Â§5.1.9</div>
+                <div><strong>Category:</strong> CHANGE_CONTROL</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Complete the backup implementation with proper error handling: 1) Wrap shutil.copy2 in try-catch blocks, 2) Validate backup integrity with checksum verification, 3) Log backup success/failure events, 4) Implement backup retention policy.</div>
+            <div class="remediation"><strong>Remediation:</strong> Establish formal change control procedures for data model updates. Implement version management system with traceability to requirements and testing documentation.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#eab308">MINOR</span>
                 <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">Insufficient client IP logging context in audit trail</span>
+                <span class="finding-title">Insufficient access control logging for compliance verification</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
             </div>
-            <p class="finding-desc">The site service audit logging does not capture client IP addresses, unlike the patient service. Consistent audit trail format is required for regulatory compliance and security incident investigation.</p>
-            <pre class="evidence">def _log_audit(mos_action: str, mos_resourceId: str, mos_details: str = "") -> None:
-    mos_userId = getattr(g, "user_role", "system")
-    append_audit_entry({
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "user": mos_userId,
-        "action": mos_action,</pre>
+            <p class="finding-desc">While authentication events are logged, the system lacks detailed logging of specific data access patterns needed for compliance audits, particularly for PHI access verification.</p>
+            <pre class="evidence">_log_auth_event("AUTHN_OK", True)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/site_service.py:26</div>
-                <div><strong>Clauses:</strong> HIPAA Â§164.312(b), ISO 13485 Â§4.2.4</div>
+                <div><strong>File:</strong> src/utils/auth.py:75</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, IEC 62304 Â§5.8</div>
                 <div><strong>Category:</strong> AUDIT_TRAIL</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Update site_service._log_audit() to include client_ip field from request.remote_addr, matching the audit format used in patient_service._log_audit() for consistency.</div>
+            <div class="remediation"><strong>Remediation:</strong> Enhance audit logging to capture specific resource access details, data field access, and compliance-relevant metadata. Implement audit log retention and review procedures.</div>
         </div>
             </div>
         </div>
         <div class="template-section">
             <div class="template-section-header">
                 <h3>7.5 â Production and Service Provision</h3>
-                <span style="font-size:12px;color:#64748b;">4 findings</span>
+                <span style="font-size:12px;color:#64748b;">6 findings</span>
                 <span class="section-status" style="background:#ef4444">FAIL</span>
             </div>
             <div class="section-body">
@@ -415,97 +421,111 @@
                 
         <div class="finding-card">
             <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing comprehensive audit logging for PHI decryption operations</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+                <span class="severity-badge" style="background:#ef4444">CRITICAL</span>
+                <span class="risk-badge" style="background:#ef4444">UNACCEPTABLE</span>
+                <span class="finding-title">Uncontrolled environment variable dependencies</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
             </div>
-            <p class="finding-desc">The decrypt_value function and _decrypt_phi_fields function perform PHI decryption operations without audit logging. Every access to decrypted PHI must be logged with user context and justification for compliance traceability.</p>
-            <pre class="evidence">def decrypt_value(mos_ciphertext: str) -> str:
-    if not mos_ciphertext.startswith("ENC:"):
-        return mos_ciphertext
-    mos_fernet = _get_fernet()
-    mos_plain = mos_fernet.decrypt(mos_ciphertext[4:].encode("ascii"))</pre>
+            <p class="finding-desc">Critical security parameters (APP_ENCRYPTION_KEY, APP_API_KEY) are loaded from environment variables without validation or fallback mechanisms. Missing runtime error could compromise system security.</p>
+            <pre class="evidence">mos_passphrase = os.environ.get("APP_ENCRYPTION_KEY", "")
+    if not mos_passphrase:
+        raise RuntimeError("APP_ENCRYPTION_KEY environment variable is required")</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:65</div>
-                <div><strong>Clauses:</strong> HIPAA Â§164.312(b), ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+                <div><strong>File:</strong> src/models.py:35</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§7.1, IEC 62304 Â§5.6</div>
+                <div><strong>Category:</strong> SECURITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Add audit logging to decrypt_value() and _decrypt_phi_fields() functions that records user identity, timestamp, resource accessed, and business justification for each PHI decryption operation.</div>
+            <div class="remediation"><strong>Remediation:</strong> Implement configuration validation module that verifies all required environment variables at startup. Add configuration management procedures documenting secure key rotation and validation processes.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#f97316">MAJOR</span>
                 <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing input validation on critical patient status updates</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+                <span class="finding-title">Missing input validation documentation for PHI fields</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-001</span>
             </div>
-            <p class="finding-desc">The update_patient_status function does not validate that the new status is within allowed values before persisting. Invalid status values could compromise data integrity and clinical trial compliance.</p>
-            <pre class="evidence">def update_patient_status(
-    mos_phi_patientId: str,
-    mos_newStatus: str,
-) -> dict | None:
-    mos_patient = mos_patientStore.get(mos_phi_patientId)
-    if mos_patient is None:
-        return None
-    mos_oldStatus = mos_patient.get("status", "")
-    mos_audit_timestamp = datetime.now(timezone.utc).isoformat()
-    mos_patient["status"] = mos_newStatus</pre>
+            <p class="finding-desc">While the code validates name and ID fields, there is no documented validation specification or traceability for PHI data handling requirements. The validation functions exist but lack formal documentation linking to regulatory requirements.</p>
+            <pre class="evidence">def validate_name(mos_value: str) -> str | None:
+    """Validate a name field; return cleaned value or None if invalid."""
+    if not mos_value or not isinstance(mos_value, str):</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/patient_service.py:75</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§7.5.1, 21 CFR 820 Â§820.80</div>
-                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+                <div><strong>File:</strong> src/utils/helpers.py:35</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.3, IEC 62304 Â§5.5</div>
+                <div><strong>Category:</strong> DOCUMENTATION</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Add validation in update_patient_status() to check mos_newStatus against E_VALID_STATUSES before assignment. Return error response for invalid status values and log validation failures.</div>
+            <div class="remediation"><strong>Remediation:</strong> Add formal validation specifications document that maps validation rules to regulatory requirements. Include traceability matrix linking PHI validation to applicable privacy standards.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#f97316">MAJOR</span>
                 <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing data persistence error handling in backup operations</span>
+                <span class="finding-title">Hardcoded cryptographic salt reduces security</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+            </div>
+            <p class="finding-desc">The KDF salt is hardcoded (E_KDF_SALT = b"medinovai-qms-phi-salt-v1") which reduces cryptographic security and prevents key rotation. This could impact PHI protection over time.</p>
+            <pre class="evidence">E_KDF_SALT = b"medinovai-qms-phi-salt-v1"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:22</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§7.3.3, IEC 62304 Â§5.1.1</div>
+                <div><strong>Category:</strong> SECURITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Replace hardcoded salt with configurable, environment-specific salt generation. Document cryptographic key management procedures including rotation schedules.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Incomplete error handling in critical data operations</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
             </div>
-            <p class="finding-desc">The _create_backup_with_verification function has truncated code that may not properly handle backup failures. Backup integrity is critical for regulatory compliance and data recovery in medical device software.</p>
-            <pre class="evidence">def _create_backup_with_verification() -> None:
-    mos_ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    mos_manifest: dict[str, str] = {}
-    ...
-        try:
-            shutil.copy2</pre>
+            <p class="finding-desc">File operations in _safe_write_json have basic error handling but don't implement full rollback mechanisms or data integrity verification after write operations.</p>
+            <pre class="evidence">except OSError as mos_exc:
+      # (truncated in provided code)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:140</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, 21 CFR 820 Â§820.180</div>
+                <div><strong>File:</strong> src/models.py:75</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, IEC 62304 Â§5.5.3</div>
                 <div><strong>Category:</strong> DATA_INTEGRITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Complete the backup implementation with proper error handling: 1) Wrap shutil.copy2 in try-catch blocks, 2) Validate backup integrity with checksum verification, 3) Log backup success/failure events, 4) Implement backup retention policy.</div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive error handling with rollback capabilities for all data persistence operations. Add post-write verification to ensure data integrity. Document recovery procedures.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing change control documentation for data model updates</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-009</span>
+            </div>
+            <p class="finding-desc">The data models include version-like identifiers (e.g., salt suffix '-v1') but lack formal change control procedures or version management documentation required for regulated software.</p>
+            <pre class="evidence">E_KDF_SALT = b"medinovai-qms-phi-salt-v1"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:22</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.3, IEC 62304 Â§5.1.9</div>
+                <div><strong>Category:</strong> CHANGE_CONTROL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Establish formal change control procedures for data model updates. Implement version management system with traceability to requirements and testing documentation.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#eab308">MINOR</span>
                 <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">Insufficient client IP logging context in audit trail</span>
+                <span class="finding-title">Insufficient access control logging for compliance verification</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
             </div>
-            <p class="finding-desc">The site service audit logging does not capture client IP addresses, unlike the patient service. Consistent audit trail format is required for regulatory compliance and security incident investigation.</p>
-            <pre class="evidence">def _log_audit(mos_action: str, mos_resourceId: str, mos_details: str = "") -> None:
-    mos_userId = getattr(g, "user_role", "system")
-    append_audit_entry({
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "user": mos_userId,
-        "action": mos_action,</pre>
+            <p class="finding-desc">While authentication events are logged, the system lacks detailed logging of specific data access patterns needed for compliance audits, particularly for PHI access verification.</p>
+            <pre class="evidence">_log_auth_event("AUTHN_OK", True)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/site_service.py:26</div>
-                <div><strong>Clauses:</strong> HIPAA Â§164.312(b), ISO 13485 Â§4.2.4</div>
+                <div><strong>File:</strong> src/utils/auth.py:75</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, IEC 62304 Â§5.8</div>
                 <div><strong>Category:</strong> AUDIT_TRAIL</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Update site_service._log_audit() to include client_ip field from request.remote_addr, matching the audit format used in patient_service._log_audit() for consistency.</div>
+            <div class="remediation"><strong>Remediation:</strong> Enhance audit logging to capture specific resource access details, data field access, and compliance-relevant metadata. Implement audit log retention and review procedures.</div>
         </div>
             </div>
         </div>
         <div class="template-section">
             <div class="template-section-header">
                 <h3>8.2 â Monitoring and Measurement</h3>
-                <span style="font-size:12px;color:#64748b;">4 findings</span>
+                <span style="font-size:12px;color:#64748b;">6 findings</span>
                 <span class="section-status" style="background:#ef4444">FAIL</span>
             </div>
             <div class="section-body">
@@ -513,97 +533,111 @@
                 
         <div class="finding-card">
             <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing comprehensive audit logging for PHI decryption operations</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+                <span class="severity-badge" style="background:#ef4444">CRITICAL</span>
+                <span class="risk-badge" style="background:#ef4444">UNACCEPTABLE</span>
+                <span class="finding-title">Uncontrolled environment variable dependencies</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
             </div>
-            <p class="finding-desc">The decrypt_value function and _decrypt_phi_fields function perform PHI decryption operations without audit logging. Every access to decrypted PHI must be logged with user context and justification for compliance traceability.</p>
-            <pre class="evidence">def decrypt_value(mos_ciphertext: str) -> str:
-    if not mos_ciphertext.startswith("ENC:"):
-        return mos_ciphertext
-    mos_fernet = _get_fernet()
-    mos_plain = mos_fernet.decrypt(mos_ciphertext[4:].encode("ascii"))</pre>
+            <p class="finding-desc">Critical security parameters (APP_ENCRYPTION_KEY, APP_API_KEY) are loaded from environment variables without validation or fallback mechanisms. Missing runtime error could compromise system security.</p>
+            <pre class="evidence">mos_passphrase = os.environ.get("APP_ENCRYPTION_KEY", "")
+    if not mos_passphrase:
+        raise RuntimeError("APP_ENCRYPTION_KEY environment variable is required")</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:65</div>
-                <div><strong>Clauses:</strong> HIPAA Â§164.312(b), ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+                <div><strong>File:</strong> src/models.py:35</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§7.1, IEC 62304 Â§5.6</div>
+                <div><strong>Category:</strong> SECURITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Add audit logging to decrypt_value() and _decrypt_phi_fields() functions that records user identity, timestamp, resource accessed, and business justification for each PHI decryption operation.</div>
+            <div class="remediation"><strong>Remediation:</strong> Implement configuration validation module that verifies all required environment variables at startup. Add configuration management procedures documenting secure key rotation and validation processes.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#f97316">MAJOR</span>
                 <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing input validation on critical patient status updates</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+                <span class="finding-title">Missing input validation documentation for PHI fields</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-001</span>
             </div>
-            <p class="finding-desc">The update_patient_status function does not validate that the new status is within allowed values before persisting. Invalid status values could compromise data integrity and clinical trial compliance.</p>
-            <pre class="evidence">def update_patient_status(
-    mos_phi_patientId: str,
-    mos_newStatus: str,
-) -> dict | None:
-    mos_patient = mos_patientStore.get(mos_phi_patientId)
-    if mos_patient is None:
-        return None
-    mos_oldStatus = mos_patient.get("status", "")
-    mos_audit_timestamp = datetime.now(timezone.utc).isoformat()
-    mos_patient["status"] = mos_newStatus</pre>
+            <p class="finding-desc">While the code validates name and ID fields, there is no documented validation specification or traceability for PHI data handling requirements. The validation functions exist but lack formal documentation linking to regulatory requirements.</p>
+            <pre class="evidence">def validate_name(mos_value: str) -> str | None:
+    """Validate a name field; return cleaned value or None if invalid."""
+    if not mos_value or not isinstance(mos_value, str):</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/patient_service.py:75</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§7.5.1, 21 CFR 820 Â§820.80</div>
-                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+                <div><strong>File:</strong> src/utils/helpers.py:35</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.3, IEC 62304 Â§5.5</div>
+                <div><strong>Category:</strong> DOCUMENTATION</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Add validation in update_patient_status() to check mos_newStatus against E_VALID_STATUSES before assignment. Return error response for invalid status values and log validation failures.</div>
+            <div class="remediation"><strong>Remediation:</strong> Add formal validation specifications document that maps validation rules to regulatory requirements. Include traceability matrix linking PHI validation to applicable privacy standards.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#f97316">MAJOR</span>
                 <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing data persistence error handling in backup operations</span>
+                <span class="finding-title">Hardcoded cryptographic salt reduces security</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+            </div>
+            <p class="finding-desc">The KDF salt is hardcoded (E_KDF_SALT = b"medinovai-qms-phi-salt-v1") which reduces cryptographic security and prevents key rotation. This could impact PHI protection over time.</p>
+            <pre class="evidence">E_KDF_SALT = b"medinovai-qms-phi-salt-v1"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:22</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§7.3.3, IEC 62304 Â§5.1.1</div>
+                <div><strong>Category:</strong> SECURITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Replace hardcoded salt with configurable, environment-specific salt generation. Document cryptographic key management procedures including rotation schedules.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Incomplete error handling in critical data operations</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
             </div>
-            <p class="finding-desc">The _create_backup_with_verification function has truncated code that may not properly handle backup failures. Backup integrity is critical for regulatory compliance and data recovery in medical device software.</p>
-            <pre class="evidence">def _create_backup_with_verification() -> None:
-    mos_ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    mos_manifest: dict[str, str] = {}
-    ...
-        try:
-            shutil.copy2</pre>
+            <p class="finding-desc">File operations in _safe_write_json have basic error handling but don't implement full rollback mechanisms or data integrity verification after write operations.</p>
+            <pre class="evidence">except OSError as mos_exc:
+      # (truncated in provided code)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:140</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, 21 CFR 820 Â§820.180</div>
+                <div><strong>File:</strong> src/models.py:75</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, IEC 62304 Â§5.5.3</div>
                 <div><strong>Category:</strong> DATA_INTEGRITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Complete the backup implementation with proper error handling: 1) Wrap shutil.copy2 in try-catch blocks, 2) Validate backup integrity with checksum verification, 3) Log backup success/failure events, 4) Implement backup retention policy.</div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive error handling with rollback capabilities for all data persistence operations. Add post-write verification to ensure data integrity. Document recovery procedures.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing change control documentation for data model updates</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-009</span>
+            </div>
+            <p class="finding-desc">The data models include version-like identifiers (e.g., salt suffix '-v1') but lack formal change control procedures or version management documentation required for regulated software.</p>
+            <pre class="evidence">E_KDF_SALT = b"medinovai-qms-phi-salt-v1"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:22</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.3, IEC 62304 Â§5.1.9</div>
+                <div><strong>Category:</strong> CHANGE_CONTROL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Establish formal change control procedures for data model updates. Implement version management system with traceability to requirements and testing documentation.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#eab308">MINOR</span>
                 <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">Insufficient client IP logging context in audit trail</span>
+                <span class="finding-title">Insufficient access control logging for compliance verification</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
             </div>
-            <p class="finding-desc">The site service audit logging does not capture client IP addresses, unlike the patient service. Consistent audit trail format is required for regulatory compliance and security incident investigation.</p>
-            <pre class="evidence">def _log_audit(mos_action: str, mos_resourceId: str, mos_details: str = "") -> None:
-    mos_userId = getattr(g, "user_role", "system")
-    append_audit_entry({
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "user": mos_userId,
-        "action": mos_action,</pre>
+            <p class="finding-desc">While authentication events are logged, the system lacks detailed logging of specific data access patterns needed for compliance audits, particularly for PHI access verification.</p>
+            <pre class="evidence">_log_auth_event("AUTHN_OK", True)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/site_service.py:26</div>
-                <div><strong>Clauses:</strong> HIPAA Â§164.312(b), ISO 13485 Â§4.2.4</div>
+                <div><strong>File:</strong> src/utils/auth.py:75</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, IEC 62304 Â§5.8</div>
                 <div><strong>Category:</strong> AUDIT_TRAIL</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Update site_service._log_audit() to include client_ip field from request.remote_addr, matching the audit format used in patient_service._log_audit() for consistency.</div>
+            <div class="remediation"><strong>Remediation:</strong> Enhance audit logging to capture specific resource access details, data field access, and compliance-relevant metadata. Implement audit log retention and review procedures.</div>
         </div>
             </div>
         </div>
         <div class="template-section">
             <div class="template-section-header">
                 <h3>8.5 â Improvement (CAPA)</h3>
-                <span style="font-size:12px;color:#64748b;">4 findings</span>
+                <span style="font-size:12px;color:#64748b;">6 findings</span>
                 <span class="section-status" style="background:#ef4444">FAIL</span>
             </div>
             <div class="section-body">
@@ -611,90 +645,104 @@
                 
         <div class="finding-card">
             <div class="finding-header">
-                <span class="severity-badge" style="background:#f97316">MAJOR</span>
-                <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing comprehensive audit logging for PHI decryption operations</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+                <span class="severity-badge" style="background:#ef4444">CRITICAL</span>
+                <span class="risk-badge" style="background:#ef4444">UNACCEPTABLE</span>
+                <span class="finding-title">Uncontrolled environment variable dependencies</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
             </div>
-            <p class="finding-desc">The decrypt_value function and _decrypt_phi_fields function perform PHI decryption operations without audit logging. Every access to decrypted PHI must be logged with user context and justification for compliance traceability.</p>
-            <pre class="evidence">def decrypt_value(mos_ciphertext: str) -> str:
-    if not mos_ciphertext.startswith("ENC:"):
-        return mos_ciphertext
-    mos_fernet = _get_fernet()
-    mos_plain = mos_fernet.decrypt(mos_ciphertext[4:].encode("ascii"))</pre>
+            <p class="finding-desc">Critical security parameters (APP_ENCRYPTION_KEY, APP_API_KEY) are loaded from environment variables without validation or fallback mechanisms. Missing runtime error could compromise system security.</p>
+            <pre class="evidence">mos_passphrase = os.environ.get("APP_ENCRYPTION_KEY", "")
+    if not mos_passphrase:
+        raise RuntimeError("APP_ENCRYPTION_KEY environment variable is required")</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:65</div>
-                <div><strong>Clauses:</strong> HIPAA Â§164.312(b), ISO 13485 Â§4.2.4</div>
-                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+                <div><strong>File:</strong> src/models.py:35</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§7.1, IEC 62304 Â§5.6</div>
+                <div><strong>Category:</strong> SECURITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Add audit logging to decrypt_value() and _decrypt_phi_fields() functions that records user identity, timestamp, resource accessed, and business justification for each PHI decryption operation.</div>
+            <div class="remediation"><strong>Remediation:</strong> Implement configuration validation module that verifies all required environment variables at startup. Add configuration management procedures documenting secure key rotation and validation processes.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#f97316">MAJOR</span>
                 <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing input validation on critical patient status updates</span>
-                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+                <span class="finding-title">Missing input validation documentation for PHI fields</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-001</span>
             </div>
-            <p class="finding-desc">The update_patient_status function does not validate that the new status is within allowed values before persisting. Invalid status values could compromise data integrity and clinical trial compliance.</p>
-            <pre class="evidence">def update_patient_status(
-    mos_phi_patientId: str,
-    mos_newStatus: str,
-) -> dict | None:
-    mos_patient = mos_patientStore.get(mos_phi_patientId)
-    if mos_patient is None:
-        return None
-    mos_oldStatus = mos_patient.get("status", "")
-    mos_audit_timestamp = datetime.now(timezone.utc).isoformat()
-    mos_patient["status"] = mos_newStatus</pre>
+            <p class="finding-desc">While the code validates name and ID fields, there is no documented validation specification or traceability for PHI data handling requirements. The validation functions exist but lack formal documentation linking to regulatory requirements.</p>
+            <pre class="evidence">def validate_name(mos_value: str) -> str | None:
+    """Validate a name field; return cleaned value or None if invalid."""
+    if not mos_value or not isinstance(mos_value, str):</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/patient_service.py:75</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§7.5.1, 21 CFR 820 Â§820.80</div>
-                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+                <div><strong>File:</strong> src/utils/helpers.py:35</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.3, IEC 62304 Â§5.5</div>
+                <div><strong>Category:</strong> DOCUMENTATION</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Add validation in update_patient_status() to check mos_newStatus against E_VALID_STATUSES before assignment. Return error response for invalid status values and log validation failures.</div>
+            <div class="remediation"><strong>Remediation:</strong> Add formal validation specifications document that maps validation rules to regulatory requirements. Include traceability matrix linking PHI validation to applicable privacy standards.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#f97316">MAJOR</span>
                 <span class="risk-badge" style="background:#f97316">ALARP</span>
-                <span class="finding-title">Missing data persistence error handling in backup operations</span>
+                <span class="finding-title">Hardcoded cryptographic salt reduces security</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+            </div>
+            <p class="finding-desc">The KDF salt is hardcoded (E_KDF_SALT = b"medinovai-qms-phi-salt-v1") which reduces cryptographic security and prevents key rotation. This could impact PHI protection over time.</p>
+            <pre class="evidence">E_KDF_SALT = b"medinovai-qms-phi-salt-v1"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:22</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§7.3.3, IEC 62304 Â§5.1.1</div>
+                <div><strong>Category:</strong> SECURITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Replace hardcoded salt with configurable, environment-specific salt generation. Document cryptographic key management procedures including rotation schedules.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Incomplete error handling in critical data operations</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
             </div>
-            <p class="finding-desc">The _create_backup_with_verification function has truncated code that may not properly handle backup failures. Backup integrity is critical for regulatory compliance and data recovery in medical device software.</p>
-            <pre class="evidence">def _create_backup_with_verification() -> None:
-    mos_ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    mos_manifest: dict[str, str] = {}
-    ...
-        try:
-            shutil.copy2</pre>
+            <p class="finding-desc">File operations in _safe_write_json have basic error handling but don't implement full rollback mechanisms or data integrity verification after write operations.</p>
+            <pre class="evidence">except OSError as mos_exc:
+      # (truncated in provided code)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/models.py:140</div>
-                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, 21 CFR 820 Â§820.180</div>
+                <div><strong>File:</strong> src/models.py:75</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, IEC 62304 Â§5.5.3</div>
                 <div><strong>Category:</strong> DATA_INTEGRITY</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Complete the backup implementation with proper error handling: 1) Wrap shutil.copy2 in try-catch blocks, 2) Validate backup integrity with checksum verification, 3) Log backup success/failure events, 4) Implement backup retention policy.</div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive error handling with rollback capabilities for all data persistence operations. Add post-write verification to ensure data integrity. Document recovery procedures.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing change control documentation for data model updates</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-009</span>
+            </div>
+            <p class="finding-desc">The data models include version-like identifiers (e.g., salt suffix '-v1') but lack formal change control procedures or version management documentation required for regulated software.</p>
+            <pre class="evidence">E_KDF_SALT = b"medinovai-qms-phi-salt-v1"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:22</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.3, IEC 62304 Â§5.1.9</div>
+                <div><strong>Category:</strong> CHANGE_CONTROL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Establish formal change control procedures for data model updates. Implement version management system with traceability to requirements and testing documentation.</div>
         </div>
         <div class="finding-card">
             <div class="finding-header">
                 <span class="severity-badge" style="background:#eab308">MINOR</span>
                 <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
-                <span class="finding-title">Insufficient client IP logging context in audit trail</span>
+                <span class="finding-title">Insufficient access control logging for compliance verification</span>
                 <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
             </div>
-            <p class="finding-desc">The site service audit logging does not capture client IP addresses, unlike the patient service. Consistent audit trail format is required for regulatory compliance and security incident investigation.</p>
-            <pre class="evidence">def _log_audit(mos_action: str, mos_resourceId: str, mos_details: str = "") -> None:
-    mos_userId = getattr(g, "user_role", "system")
-    append_audit_entry({
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "user": mos_userId,
-        "action": mos_action,</pre>
+            <p class="finding-desc">While authentication events are logged, the system lacks detailed logging of specific data access patterns needed for compliance audits, particularly for PHI access verification.</p>
+            <pre class="evidence">_log_auth_event("AUTHN_OK", True)</pre>
             <div class="finding-meta">
-                <div><strong>File:</strong> src/services/site_service.py:26</div>
-                <div><strong>Clauses:</strong> HIPAA Â§164.312(b), ISO 13485 Â§4.2.4</div>
+                <div><strong>File:</strong> src/utils/auth.py:75</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, IEC 62304 Â§5.8</div>
                 <div><strong>Category:</strong> AUDIT_TRAIL</div>
             </div>
-            <div class="remediation"><strong>Remediation:</strong> Update site_service._log_audit() to include client_ip field from request.remote_addr, matching the audit format used in patient_service._log_audit() for consistency.</div>
+            <div class="remediation"><strong>Remediation:</strong> Enhance audit logging to capture specific resource access details, data field access, and compliance-relevant metadata. Implement audit log retention and review procedures.</div>
         </div>
             </div>
         </div>
@@ -703,7 +751,7 @@
 <ul style="font-size:13px;color:#475569;"><li>None</li></ul>
 
 <div class="footer">
-    <p>Generated by Atlas Compliance Agent v1.2.0 | Schema v1.0.0 | Template: iso_13485 | 36636ms</p>
+    <p>Generated by Atlas Compliance Agent v1.2.0 | Schema v1.0.0 | Template: iso_13485 | 34047ms</p>
     <p>This report is machine-generated and requires authorized review before use in regulatory submissions.</p>
 </div>
 </body>
