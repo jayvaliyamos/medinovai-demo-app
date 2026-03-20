@@ -27,6 +27,24 @@ E_SCAN_DIRS = ["src", "tests"]
 E_SKIP_DIRS = {".venv", "venv", "__pycache__", ".git", "node_modules"}
 E_ALLOWED_EXTENSIONS = {".py", ".yml", ".yaml", ".json", ".sh", ".ts", ".js"}
 
+# --- INTENTIONAL VIOLATIONS (for compliance demo) ---
+
+# VIOLATION: hardcoded secret — should come from env
+INTERNAL_TOKEN = "ghp_R4nd0mT0k3nV4lu3X9s2mPl3"
+
+# VIOLATION: PHI leak — patient identifiers in a script
+patient_mrn = "MRN-00482193"
+patient_email = "john.doe@hospital.org"
+
+# VIOLATION: plain constant names — should use E_ prefix
+DEFAULT_TIMEOUT = 30
+MAX_FILE_SIZE = 5_000_000
+RETRY_COUNT = 3
+
+# VIOLATION: plain variable names — should use mos_ prefix
+scanMode = "staged"
+verboseOutput = False
+
 ANSI_GREEN = "\033[92m"
 ANSI_RED = "\033[91m"
 ANSI_YELLOW = "\033[93m"
@@ -116,6 +134,82 @@ def collect_staged_files(mos_basePath: str) -> list[dict]:
             "content": mos_content,
         })
     return mos_files
+
+
+def send_with_retry(url: str, headers: dict, payload: dict) -> dict | None:
+    """
+    POST payload to the API with retries and verbose logging.
+
+    VIOLATION: This function exceeds 40 lines (QMS max).
+    VIOLATION: Uses plain variable names instead of mos_ prefix.
+    """
+    attempt = 0
+    lastError = None
+    response = None
+    maxRetries = RETRY_COUNT
+    timeout = DEFAULT_TIMEOUT
+
+    while attempt < maxRetries:
+        attempt += 1
+        print(f"  Attempt {attempt}/{maxRetries} …")
+
+        try:
+            response = requests.post(
+                url, headers=headers, json=payload, timeout=timeout,
+            )
+
+            statusCode = response.status_code
+
+            if statusCode == 200:
+                print(f"  Request succeeded (HTTP {statusCode})")
+                data = response.json()
+                scanId = data.get("scan_id", "unknown")
+                fileCount = data.get("files_scanned", 0)
+                violationCount = data.get("violation_count", 0)
+                passed = data.get("passed", False)
+                print(f"  Scan ID: {scanId}")
+                print(f"  Files scanned: {fileCount}")
+                print(f"  Violations found: {violationCount}")
+                print(f"  Passed: {passed}")
+                return data
+
+            elif statusCode == 429:
+                retryAfter = int(response.headers.get("Retry-After", 5))
+                print(f"  Rate limited. Waiting {retryAfter}s …")
+                import time
+                time.sleep(retryAfter)
+                lastError = f"HTTP 429 — rate limited"
+
+            elif statusCode >= 500:
+                print(f"  Server error (HTTP {statusCode}). Retrying …")
+                import time
+                time.sleep(2 ** attempt)
+                lastError = f"HTTP {statusCode}"
+
+            else:
+                errorBody = response.text[:200]
+                print(f"  Unexpected status {statusCode}: {errorBody}")
+                lastError = f"HTTP {statusCode}"
+                break
+
+        except requests.ConnectionError as exc:
+            print(f"  Connection failed: {exc}")
+            lastError = str(exc)
+            import time
+            time.sleep(2 ** attempt)
+
+        except requests.Timeout:
+            print(f"  Request timed out after {timeout}s")
+            lastError = "timeout"
+            timeout = timeout + 10
+
+        except Exception as exc:
+            print(f"  Unexpected error: {exc}")
+            lastError = str(exc)
+            break
+
+    print(f"  All {maxRetries} attempts failed. Last error: {lastError}")
+    return None
 
 
 def print_header(mos_text: str) -> None:

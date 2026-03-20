@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ISO 13485:2016 QMS Audit Report â RPT-20260319130631</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: #1e293b; line-height: 1.6; max-width: 960px; margin: 0 auto; padding: 20px; }
+  .header { border-bottom: 3px solid #1e293b; padding-bottom: 16px; margin-bottom: 24px; }
+  .header h1 { margin: 0 0 4px; font-size: 22px; }
+  .header h2 { margin: 0 0 8px; font-size: 14px; color: #64748b; font-weight: 400; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; font-size: 13px; color: #475569; }
+  .verdict { display: inline-block; padding: 4px 16px; border-radius: 4px; color: white; font-weight: 700; font-size: 14px; }
+  .summary-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 20px 0; }
+  .summary-card { text-align: center; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; }
+  .summary-card .num { font-size: 28px; font-weight: 700; }
+  .summary-card .label { font-size: 11px; color: #64748b; text-transform: uppercase; }
+  .score { font-size: 28px; font-weight: 700; }
+  .exec-summary { background: #f8fafc; border-left: 4px solid #3b82f6; padding: 12px 16px; margin: 16px 0; font-size: 13px; color: #334155; }
+  .finding-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+  .finding-header { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .severity-badge, .risk-badge { color: white; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+  .finding-title { font-weight: 600; font-size: 14px; flex: 1; }
+  .source-badge, .cap-badge { font-size: 10px; padding: 2px 8px; border-radius: 8px; background: #e2e8f0; color: #475569; }
+  .cap-badge { background: #dbeafe; color: #1e40af; }
+  .finding-desc { color: #475569; font-size: 13px; margin: 0 0 8px; }
+  .evidence { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 8px 12px; font-size: 12px; overflow-x: auto; white-space: pre-wrap; }
+  .finding-meta { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; font-size: 12px; color: #64748b; margin: 8px 0; }
+  .remediation { font-size: 13px; color: #1e40af; background: #eff6ff; padding: 8px 12px; border-radius: 4px; margin-top: 8px; }
+  .section-title { font-size: 16px; font-weight: 700; margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #e2e8f0; }
+  .template-section { margin: 24px 0; }
+  .template-section-header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #f1f5f9; border-radius: 8px 8px 0 0; border: 1px solid #e2e8f0; border-bottom: none; }
+  .template-section-header h3 { margin: 0; font-size: 15px; flex: 1; }
+  .section-status { padding: 3px 12px; border-radius: 12px; font-size: 11px; font-weight: 700; color: white; }
+  .section-body { border: 1px solid #e2e8f0; border-radius: 0 0 8px 8px; padding: 16px; }
+  .section-desc { font-size: 13px; color: #64748b; margin: 0 0 12px; }
+  .footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #94a3b8; }
+  .confidential { text-align: center; color: #ef4444; font-weight: 700; font-size: 11px; letter-spacing: 2px; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #e2e8f0; }
+  th { font-weight: 600; color: #475569; }
+</style>
+</head>
+<body>
+<div class="confidential">CONFIDENTIAL â ISO 13485 COMPLIANCE AUDIT REPORT</div>
+<div class="header">
+    <h1>ISO 13485:2016 QMS Audit Report</h1>
+    <h2>Report ID: RPT-20260319130631</h2>
+    <div class="meta-grid">
+        <div><strong>Standard:</strong> ISO 13485</div>
+        <div><strong>Verdict:</strong> <span class="verdict" style="background:#ef4444">FAIL</span></div>
+        <div><strong>Analyzed:</strong> 2026-03-19T13:07:44.981473+00:00</div>
+        <div><strong>Files:</strong> 6</div>
+        <div><strong>Model:</strong> claude</div>
+        <div><strong>Schema:</strong> v1.0.0</div>
+    </div>
+</div>
+
+<div class="exec-summary">Analysis identified 10 finding(s): 3 critical, 4 major, 3 minor, 0 observation(s). Compliance score: 14.0%. Verdict: FAIL.</div>
+
+<div class="summary-cards">
+    <div class="summary-card"><div class="score" style="color:#ef4444">14.0%</div><div class="label">Score</div></div>
+    <div class="summary-card"><div class="num" style="color:#ef4444">3</div><div class="label">Critical</div></div>
+    <div class="summary-card"><div class="num" style="color:#f97316">4</div><div class="label">Major</div></div>
+    <div class="summary-card"><div class="num" style="color:#eab308">3</div><div class="label">Minor</div></div>
+    <div class="summary-card"><div class="num" style="color:#6b7280">0</div><div class="label">Observation</div></div>
+</div>
+
+<h2 class="section-title">Section Summary</h2>
+<table>
+    <thead><tr><th>Section</th><th>Findings</th><th>Status</th></tr></thead>
+    <tbody><tr><td>4.2 â Documentation Requirements</td><td>6</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>7.1 â Planning of Product Realization</td><td>6</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>7.3 â Design and Development</td><td>8</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>7.5 â Production and Service Provision</td><td>8</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>8.2 â Monitoring and Measurement</td><td>6</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr><tr><td>8.5 â Improvement (CAPA)</td><td>6</td><td><span style="color:#ef4444;font-weight:700">FAIL</span></td></tr></tbody>
+</table>
+
+
+        <div class="template-section">
+            <div class="template-section-header">
+                <h3>4.2 â Documentation Requirements</h3>
+                <span style="font-size:12px;color:#64748b;">6 findings</span>
+                <span class="section-status" style="background:#ef4444">FAIL</span>
+            </div>
+            <div class="section-body">
+                <p class="section-desc">Document control, record control, quality manual. Verifies SOP compliance and document version management.</p>
+                
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#ef4444">CRITICAL</span>
+                <span class="risk-badge" style="background:#ef4444">UNACCEPTABLE</span>
+                <span class="finding-title">Hardcoded API secret in authentication module</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+            </div>
+            <p class="finding-desc">The authentication module contains a hardcoded API secret 'sk-live-abc123secretkey' which poses a security risk. Secrets should be managed through secure configuration management, not embedded in source code.</p>
+            <pre class="evidence">API_SECRET = "sk-live-abc123secretkey"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/utils/auth.py:16</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.9.4.3, ISO 13485 Â§7.5.3</div>
+                <div><strong>Category:</strong> SECURITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Remove hardcoded secret and implement secure configuration management using environment variables or a secure vault service. Update deployment procedures to inject secrets at runtime.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing audit trail for patient data modifications</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+            </div>
+            <p class="finding-desc">Patient update and delete operations do not log user identity or create audit records. For medical device software handling patient data, all data modifications must be traceable to specific users and timestamped.</p>
+            <pre class="evidence">mos_patient["status"] = mos_newStatus
+mos_patient["updated_at"] = mos_audit_timestamp</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/services/patient_service.py:70</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, ISO 27001 Â§A.12.4.1</div>
+                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive audit logging that captures user identity, action performed, before/after values, and timestamp for all patient data modifications. Store audit logs in tamper-evident format.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing input validation for patient creation</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+            </div>
+            <p class="finding-desc">The patient creation endpoint accepts user input without proper validation or sanitization. Names and other fields should be validated against expected formats and lengths to prevent injection attacks and ensure data integrity.</p>
+            <pre class="evidence">mos_body = request.get_json(silent=True) or {}
+mos_required = ["first_name", "last_name", "site_id"]</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:50</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.14.1.2, ISO 13485 Â§7.5.2</div>
+                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive input validation including length limits, character whitelisting, and format validation for all user inputs. Add sanitization to prevent injection attacks.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">In-memory data storage without persistence</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+            </div>
+            <p class="finding-desc">Patient and site data are stored only in memory without persistence or backup mechanisms. This creates data loss risk and violates requirements for data integrity in medical device software.</p>
+            <pre class="evidence">mos_patientStore: dict[str, dict] = {}
+mos_siteStore: dict[str, dict] = {}</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:15</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, ISO 27001 Â§A.12.3.1</div>
+                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement persistent data storage with regular backups, transaction logging, and data recovery procedures. Consider using a database with ACID compliance for patient data.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing access control authorization checks</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-017</span>
+            </div>
+            <p class="finding-desc">While authentication is implemented, there are no authorization checks to ensure users can only access data they are permitted to see. All authenticated users appear to have full access to all patient and site data.</p>
+            <pre class="evidence">@require_auth
+def get_patient(mos_phi_patientId):</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:32</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.9.1.2, ISO 13485 Â§4.1.6</div>
+                <div><strong>Category:</strong> ACCESS_CONTROL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement role-based access control (RBAC) to restrict data access based on user roles and permissions. Add authorization checks to verify users can access specific patient or site records.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#eab308">MINOR</span>
+                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
+                <span class="finding-title">Missing error handling and logging</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+            </div>
+            <p class="finding-desc">API endpoints lack comprehensive error handling and do not log exceptions or security events. This makes troubleshooting difficult and reduces visibility into system behavior for compliance monitoring.</p>
+            <pre class="evidence">mos_patient = get_patient_by_id(mos_phi_patientId)
+if mos_patient is None:
+    return jsonify({"error": "Patient not found"}), 404</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:32</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.12.4.1, ISO 13485 Â§8.2.6</div>
+                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement structured logging for all API requests, responses, errors, and security events. Add try-catch blocks with appropriate error handling and user-friendly error messages.</div>
+        </div>
+            </div>
+        </div>
+        <div class="template-section">
+            <div class="template-section-header">
+                <h3>7.1 â Planning of Product Realization</h3>
+                <span style="font-size:12px;color:#64748b;">6 findings</span>
+                <span class="section-status" style="background:#ef4444">FAIL</span>
+            </div>
+            <div class="section-body">
+                <p class="section-desc">Risk management integration, quality objectives for product realization.</p>
+                
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#ef4444">CRITICAL</span>
+                <span class="risk-badge" style="background:#ef4444">UNACCEPTABLE</span>
+                <span class="finding-title">Hardcoded API secret in authentication module</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+            </div>
+            <p class="finding-desc">The authentication module contains a hardcoded API secret 'sk-live-abc123secretkey' which poses a security risk. Secrets should be managed through secure configuration management, not embedded in source code.</p>
+            <pre class="evidence">API_SECRET = "sk-live-abc123secretkey"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/utils/auth.py:16</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.9.4.3, ISO 13485 Â§7.5.3</div>
+                <div><strong>Category:</strong> SECURITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Remove hardcoded secret and implement secure configuration management using environment variables or a secure vault service. Update deployment procedures to inject secrets at runtime.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing audit trail for patient data modifications</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+            </div>
+            <p class="finding-desc">Patient update and delete operations do not log user identity or create audit records. For medical device software handling patient data, all data modifications must be traceable to specific users and timestamped.</p>
+            <pre class="evidence">mos_patient["status"] = mos_newStatus
+mos_patient["updated_at"] = mos_audit_timestamp</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/services/patient_service.py:70</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, ISO 27001 Â§A.12.4.1</div>
+                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive audit logging that captures user identity, action performed, before/after values, and timestamp for all patient data modifications. Store audit logs in tamper-evident format.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing input validation for patient creation</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+            </div>
+            <p class="finding-desc">The patient creation endpoint accepts user input without proper validation or sanitization. Names and other fields should be validated against expected formats and lengths to prevent injection attacks and ensure data integrity.</p>
+            <pre class="evidence">mos_body = request.get_json(silent=True) or {}
+mos_required = ["first_name", "last_name", "site_id"]</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:50</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.14.1.2, ISO 13485 Â§7.5.2</div>
+                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive input validation including length limits, character whitelisting, and format validation for all user inputs. Add sanitization to prevent injection attacks.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">In-memory data storage without persistence</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+            </div>
+            <p class="finding-desc">Patient and site data are stored only in memory without persistence or backup mechanisms. This creates data loss risk and violates requirements for data integrity in medical device software.</p>
+            <pre class="evidence">mos_patientStore: dict[str, dict] = {}
+mos_siteStore: dict[str, dict] = {}</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:15</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, ISO 27001 Â§A.12.3.1</div>
+                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement persistent data storage with regular backups, transaction logging, and data recovery procedures. Consider using a database with ACID compliance for patient data.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing access control authorization checks</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-017</span>
+            </div>
+            <p class="finding-desc">While authentication is implemented, there are no authorization checks to ensure users can only access data they are permitted to see. All authenticated users appear to have full access to all patient and site data.</p>
+            <pre class="evidence">@require_auth
+def get_patient(mos_phi_patientId):</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:32</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.9.1.2, ISO 13485 Â§4.1.6</div>
+                <div><strong>Category:</strong> ACCESS_CONTROL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement role-based access control (RBAC) to restrict data access based on user roles and permissions. Add authorization checks to verify users can access specific patient or site records.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#eab308">MINOR</span>
+                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
+                <span class="finding-title">Missing error handling and logging</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+            </div>
+            <p class="finding-desc">API endpoints lack comprehensive error handling and do not log exceptions or security events. This makes troubleshooting difficult and reduces visibility into system behavior for compliance monitoring.</p>
+            <pre class="evidence">mos_patient = get_patient_by_id(mos_phi_patientId)
+if mos_patient is None:
+    return jsonify({"error": "Patient not found"}), 404</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:32</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.12.4.1, ISO 13485 Â§8.2.6</div>
+                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement structured logging for all API requests, responses, errors, and security events. Add try-catch blocks with appropriate error handling and user-friendly error messages.</div>
+        </div>
+            </div>
+        </div>
+        <div class="template-section">
+            <div class="template-section-header">
+                <h3>7.3 â Design and Development</h3>
+                <span style="font-size:12px;color:#64748b;">8 findings</span>
+                <span class="section-status" style="background:#ef4444">FAIL</span>
+            </div>
+            <div class="section-body">
+                <p class="section-desc">Design inputs, outputs, review, verification, validation, transfer, and change control.</p>
+                
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#ef4444">CRITICAL</span>
+                <span class="risk-badge" style="background:#ef4444">UNACCEPTABLE</span>
+                <span class="finding-title">Hardcoded API secret in authentication module</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+            </div>
+            <p class="finding-desc">The authentication module contains a hardcoded API secret 'sk-live-abc123secretkey' which poses a security risk. Secrets should be managed through secure configuration management, not embedded in source code.</p>
+            <pre class="evidence">API_SECRET = "sk-live-abc123secretkey"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/utils/auth.py:16</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.9.4.3, ISO 13485 Â§7.5.3</div>
+                <div><strong>Category:</strong> SECURITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Remove hardcoded secret and implement secure configuration management using environment variables or a secure vault service. Update deployment procedures to inject secrets at runtime.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing audit trail for patient data modifications</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+            </div>
+            <p class="finding-desc">Patient update and delete operations do not log user identity or create audit records. For medical device software handling patient data, all data modifications must be traceable to specific users and timestamped.</p>
+            <pre class="evidence">mos_patient["status"] = mos_newStatus
+mos_patient["updated_at"] = mos_audit_timestamp</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/services/patient_service.py:70</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, ISO 27001 Â§A.12.4.1</div>
+                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive audit logging that captures user identity, action performed, before/after values, and timestamp for all patient data modifications. Store audit logs in tamper-evident format.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing input validation for patient creation</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+            </div>
+            <p class="finding-desc">The patient creation endpoint accepts user input without proper validation or sanitization. Names and other fields should be validated against expected formats and lengths to prevent injection attacks and ensure data integrity.</p>
+            <pre class="evidence">mos_body = request.get_json(silent=True) or {}
+mos_required = ["first_name", "last_name", "site_id"]</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:50</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.14.1.2, ISO 13485 Â§7.5.2</div>
+                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive input validation including length limits, character whitelisting, and format validation for all user inputs. Add sanitization to prevent injection attacks.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">In-memory data storage without persistence</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+            </div>
+            <p class="finding-desc">Patient and site data are stored only in memory without persistence or backup mechanisms. This creates data loss risk and violates requirements for data integrity in medical device software.</p>
+            <pre class="evidence">mos_patientStore: dict[str, dict] = {}
+mos_siteStore: dict[str, dict] = {}</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:15</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, ISO 27001 Â§A.12.3.1</div>
+                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement persistent data storage with regular backups, transaction logging, and data recovery procedures. Consider using a database with ACID compliance for patient data.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing access control authorization checks</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-017</span>
+            </div>
+            <p class="finding-desc">While authentication is implemented, there are no authorization checks to ensure users can only access data they are permitted to see. All authenticated users appear to have full access to all patient and site data.</p>
+            <pre class="evidence">@require_auth
+def get_patient(mos_phi_patientId):</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:32</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.9.1.2, ISO 13485 Â§4.1.6</div>
+                <div><strong>Category:</strong> ACCESS_CONTROL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement role-based access control (RBAC) to restrict data access based on user roles and permissions. Add authorization checks to verify users can access specific patient or site records.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#eab308">MINOR</span>
+                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
+                <span class="finding-title">FUNCTION_TOO_LONG: Function 'create_app' is 130 lines (max 40)</span>
+                <span class="source-badge">Scanner</span> <span class="cap-badge">CAP-006</span>
+            </div>
+            <p class="finding-desc">Function 'create_app' is 130 lines (max 40)</p>
+            
+            <div class="finding-meta">
+                <div><strong>File:</strong> src\app.py:34</div>
+                <div><strong>Clauses:</strong> IEC 62304 IEC 62304 Â§5.5 â Software unit implementation</div>
+                <div><strong>Category:</strong> CODE_QUALITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Refactor 'create_app' into smaller functions.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#eab308">MINOR</span>
+                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
+                <span class="finding-title">FUNCTION_TOO_LONG: Function 'generate_comprehensive_report' is 93 lines (max 40)</span>
+                <span class="source-badge">Scanner</span> <span class="cap-badge">CAP-006</span>
+            </div>
+            <p class="finding-desc">Function 'generate_comprehensive_report' is 93 lines (max 40)</p>
+            
+            <div class="finding-meta">
+                <div><strong>File:</strong> src\utils\helpers.py:45</div>
+                <div><strong>Clauses:</strong> IEC 62304 IEC 62304 Â§5.5 â Software unit implementation</div>
+                <div><strong>Category:</strong> CODE_QUALITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Refactor 'generate_comprehensive_report' into smaller functions.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#eab308">MINOR</span>
+                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
+                <span class="finding-title">Missing error handling and logging</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+            </div>
+            <p class="finding-desc">API endpoints lack comprehensive error handling and do not log exceptions or security events. This makes troubleshooting difficult and reduces visibility into system behavior for compliance monitoring.</p>
+            <pre class="evidence">mos_patient = get_patient_by_id(mos_phi_patientId)
+if mos_patient is None:
+    return jsonify({"error": "Patient not found"}), 404</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:32</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.12.4.1, ISO 13485 Â§8.2.6</div>
+                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement structured logging for all API requests, responses, errors, and security events. Add try-catch blocks with appropriate error handling and user-friendly error messages.</div>
+        </div>
+            </div>
+        </div>
+        <div class="template-section">
+            <div class="template-section-header">
+                <h3>7.5 â Production and Service Provision</h3>
+                <span style="font-size:12px;color:#64748b;">8 findings</span>
+                <span class="section-status" style="background:#ef4444">FAIL</span>
+            </div>
+            <div class="section-body">
+                <p class="section-desc">Software build, release, deployment controls.</p>
+                
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#ef4444">CRITICAL</span>
+                <span class="risk-badge" style="background:#ef4444">UNACCEPTABLE</span>
+                <span class="finding-title">Hardcoded API secret in authentication module</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+            </div>
+            <p class="finding-desc">The authentication module contains a hardcoded API secret 'sk-live-abc123secretkey' which poses a security risk. Secrets should be managed through secure configuration management, not embedded in source code.</p>
+            <pre class="evidence">API_SECRET = "sk-live-abc123secretkey"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/utils/auth.py:16</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.9.4.3, ISO 13485 Â§7.5.3</div>
+                <div><strong>Category:</strong> SECURITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Remove hardcoded secret and implement secure configuration management using environment variables or a secure vault service. Update deployment procedures to inject secrets at runtime.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing audit trail for patient data modifications</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+            </div>
+            <p class="finding-desc">Patient update and delete operations do not log user identity or create audit records. For medical device software handling patient data, all data modifications must be traceable to specific users and timestamped.</p>
+            <pre class="evidence">mos_patient["status"] = mos_newStatus
+mos_patient["updated_at"] = mos_audit_timestamp</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/services/patient_service.py:70</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, ISO 27001 Â§A.12.4.1</div>
+                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive audit logging that captures user identity, action performed, before/after values, and timestamp for all patient data modifications. Store audit logs in tamper-evident format.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing input validation for patient creation</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+            </div>
+            <p class="finding-desc">The patient creation endpoint accepts user input without proper validation or sanitization. Names and other fields should be validated against expected formats and lengths to prevent injection attacks and ensure data integrity.</p>
+            <pre class="evidence">mos_body = request.get_json(silent=True) or {}
+mos_required = ["first_name", "last_name", "site_id"]</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:50</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.14.1.2, ISO 13485 Â§7.5.2</div>
+                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive input validation including length limits, character whitelisting, and format validation for all user inputs. Add sanitization to prevent injection attacks.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">In-memory data storage without persistence</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+            </div>
+            <p class="finding-desc">Patient and site data are stored only in memory without persistence or backup mechanisms. This creates data loss risk and violates requirements for data integrity in medical device software.</p>
+            <pre class="evidence">mos_patientStore: dict[str, dict] = {}
+mos_siteStore: dict[str, dict] = {}</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:15</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, ISO 27001 Â§A.12.3.1</div>
+                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement persistent data storage with regular backups, transaction logging, and data recovery procedures. Consider using a database with ACID compliance for patient data.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing access control authorization checks</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-017</span>
+            </div>
+            <p class="finding-desc">While authentication is implemented, there are no authorization checks to ensure users can only access data they are permitted to see. All authenticated users appear to have full access to all patient and site data.</p>
+            <pre class="evidence">@require_auth
+def get_patient(mos_phi_patientId):</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:32</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.9.1.2, ISO 13485 Â§4.1.6</div>
+                <div><strong>Category:</strong> ACCESS_CONTROL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement role-based access control (RBAC) to restrict data access based on user roles and permissions. Add authorization checks to verify users can access specific patient or site records.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#eab308">MINOR</span>
+                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
+                <span class="finding-title">FUNCTION_TOO_LONG: Function 'create_app' is 130 lines (max 40)</span>
+                <span class="source-badge">Scanner</span> <span class="cap-badge">CAP-006</span>
+            </div>
+            <p class="finding-desc">Function 'create_app' is 130 lines (max 40)</p>
+            
+            <div class="finding-meta">
+                <div><strong>File:</strong> src\app.py:34</div>
+                <div><strong>Clauses:</strong> IEC 62304 IEC 62304 Â§5.5 â Software unit implementation</div>
+                <div><strong>Category:</strong> CODE_QUALITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Refactor 'create_app' into smaller functions.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#eab308">MINOR</span>
+                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
+                <span class="finding-title">FUNCTION_TOO_LONG: Function 'generate_comprehensive_report' is 93 lines (max 40)</span>
+                <span class="source-badge">Scanner</span> <span class="cap-badge">CAP-006</span>
+            </div>
+            <p class="finding-desc">Function 'generate_comprehensive_report' is 93 lines (max 40)</p>
+            
+            <div class="finding-meta">
+                <div><strong>File:</strong> src\utils\helpers.py:45</div>
+                <div><strong>Clauses:</strong> IEC 62304 IEC 62304 Â§5.5 â Software unit implementation</div>
+                <div><strong>Category:</strong> CODE_QUALITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Refactor 'generate_comprehensive_report' into smaller functions.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#eab308">MINOR</span>
+                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
+                <span class="finding-title">Missing error handling and logging</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+            </div>
+            <p class="finding-desc">API endpoints lack comprehensive error handling and do not log exceptions or security events. This makes troubleshooting difficult and reduces visibility into system behavior for compliance monitoring.</p>
+            <pre class="evidence">mos_patient = get_patient_by_id(mos_phi_patientId)
+if mos_patient is None:
+    return jsonify({"error": "Patient not found"}), 404</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:32</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.12.4.1, ISO 13485 Â§8.2.6</div>
+                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement structured logging for all API requests, responses, errors, and security events. Add try-catch blocks with appropriate error handling and user-friendly error messages.</div>
+        </div>
+            </div>
+        </div>
+        <div class="template-section">
+            <div class="template-section-header">
+                <h3>8.2 â Monitoring and Measurement</h3>
+                <span style="font-size:12px;color:#64748b;">6 findings</span>
+                <span class="section-status" style="background:#ef4444">FAIL</span>
+            </div>
+            <div class="section-body">
+                <p class="section-desc">Internal audit, process monitoring, product monitoring, complaint handling.</p>
+                
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#ef4444">CRITICAL</span>
+                <span class="risk-badge" style="background:#ef4444">UNACCEPTABLE</span>
+                <span class="finding-title">Hardcoded API secret in authentication module</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+            </div>
+            <p class="finding-desc">The authentication module contains a hardcoded API secret 'sk-live-abc123secretkey' which poses a security risk. Secrets should be managed through secure configuration management, not embedded in source code.</p>
+            <pre class="evidence">API_SECRET = "sk-live-abc123secretkey"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/utils/auth.py:16</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.9.4.3, ISO 13485 Â§7.5.3</div>
+                <div><strong>Category:</strong> SECURITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Remove hardcoded secret and implement secure configuration management using environment variables or a secure vault service. Update deployment procedures to inject secrets at runtime.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing audit trail for patient data modifications</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+            </div>
+            <p class="finding-desc">Patient update and delete operations do not log user identity or create audit records. For medical device software handling patient data, all data modifications must be traceable to specific users and timestamped.</p>
+            <pre class="evidence">mos_patient["status"] = mos_newStatus
+mos_patient["updated_at"] = mos_audit_timestamp</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/services/patient_service.py:70</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, ISO 27001 Â§A.12.4.1</div>
+                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive audit logging that captures user identity, action performed, before/after values, and timestamp for all patient data modifications. Store audit logs in tamper-evident format.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing input validation for patient creation</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+            </div>
+            <p class="finding-desc">The patient creation endpoint accepts user input without proper validation or sanitization. Names and other fields should be validated against expected formats and lengths to prevent injection attacks and ensure data integrity.</p>
+            <pre class="evidence">mos_body = request.get_json(silent=True) or {}
+mos_required = ["first_name", "last_name", "site_id"]</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:50</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.14.1.2, ISO 13485 Â§7.5.2</div>
+                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive input validation including length limits, character whitelisting, and format validation for all user inputs. Add sanitization to prevent injection attacks.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">In-memory data storage without persistence</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+            </div>
+            <p class="finding-desc">Patient and site data are stored only in memory without persistence or backup mechanisms. This creates data loss risk and violates requirements for data integrity in medical device software.</p>
+            <pre class="evidence">mos_patientStore: dict[str, dict] = {}
+mos_siteStore: dict[str, dict] = {}</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:15</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, ISO 27001 Â§A.12.3.1</div>
+                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement persistent data storage with regular backups, transaction logging, and data recovery procedures. Consider using a database with ACID compliance for patient data.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing access control authorization checks</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-017</span>
+            </div>
+            <p class="finding-desc">While authentication is implemented, there are no authorization checks to ensure users can only access data they are permitted to see. All authenticated users appear to have full access to all patient and site data.</p>
+            <pre class="evidence">@require_auth
+def get_patient(mos_phi_patientId):</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:32</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.9.1.2, ISO 13485 Â§4.1.6</div>
+                <div><strong>Category:</strong> ACCESS_CONTROL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement role-based access control (RBAC) to restrict data access based on user roles and permissions. Add authorization checks to verify users can access specific patient or site records.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#eab308">MINOR</span>
+                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
+                <span class="finding-title">Missing error handling and logging</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+            </div>
+            <p class="finding-desc">API endpoints lack comprehensive error handling and do not log exceptions or security events. This makes troubleshooting difficult and reduces visibility into system behavior for compliance monitoring.</p>
+            <pre class="evidence">mos_patient = get_patient_by_id(mos_phi_patientId)
+if mos_patient is None:
+    return jsonify({"error": "Patient not found"}), 404</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:32</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.12.4.1, ISO 13485 Â§8.2.6</div>
+                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement structured logging for all API requests, responses, errors, and security events. Add try-catch blocks with appropriate error handling and user-friendly error messages.</div>
+        </div>
+            </div>
+        </div>
+        <div class="template-section">
+            <div class="template-section-header">
+                <h3>8.5 â Improvement (CAPA)</h3>
+                <span style="font-size:12px;color:#64748b;">6 findings</span>
+                <span class="section-status" style="background:#ef4444">FAIL</span>
+            </div>
+            <div class="section-body">
+                <p class="section-desc">Corrective and preventive actions. Maps critical/major findings to CAPA triggers.</p>
+                
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#ef4444">CRITICAL</span>
+                <span class="risk-badge" style="background:#ef4444">UNACCEPTABLE</span>
+                <span class="finding-title">Hardcoded API secret in authentication module</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-014</span>
+            </div>
+            <p class="finding-desc">The authentication module contains a hardcoded API secret 'sk-live-abc123secretkey' which poses a security risk. Secrets should be managed through secure configuration management, not embedded in source code.</p>
+            <pre class="evidence">API_SECRET = "sk-live-abc123secretkey"</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/utils/auth.py:16</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.9.4.3, ISO 13485 Â§7.5.3</div>
+                <div><strong>Category:</strong> SECURITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Remove hardcoded secret and implement secure configuration management using environment variables or a secure vault service. Update deployment procedures to inject secrets at runtime.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing audit trail for patient data modifications</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+            </div>
+            <p class="finding-desc">Patient update and delete operations do not log user identity or create audit records. For medical device software handling patient data, all data modifications must be traceable to specific users and timestamped.</p>
+            <pre class="evidence">mos_patient["status"] = mos_newStatus
+mos_patient["updated_at"] = mos_audit_timestamp</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/services/patient_service.py:70</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, ISO 27001 Â§A.12.4.1</div>
+                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive audit logging that captures user identity, action performed, before/after values, and timestamp for all patient data modifications. Store audit logs in tamper-evident format.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing input validation for patient creation</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+            </div>
+            <p class="finding-desc">The patient creation endpoint accepts user input without proper validation or sanitization. Names and other fields should be validated against expected formats and lengths to prevent injection attacks and ensure data integrity.</p>
+            <pre class="evidence">mos_body = request.get_json(silent=True) or {}
+mos_required = ["first_name", "last_name", "site_id"]</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:50</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.14.1.2, ISO 13485 Â§7.5.2</div>
+                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement comprehensive input validation including length limits, character whitelisting, and format validation for all user inputs. Add sanitization to prevent injection attacks.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">In-memory data storage without persistence</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-040</span>
+            </div>
+            <p class="finding-desc">Patient and site data are stored only in memory without persistence or backup mechanisms. This creates data loss risk and violates requirements for data integrity in medical device software.</p>
+            <pre class="evidence">mos_patientStore: dict[str, dict] = {}
+mos_siteStore: dict[str, dict] = {}</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/models.py:15</div>
+                <div><strong>Clauses:</strong> ISO 13485 Â§4.2.4, ISO 27001 Â§A.12.3.1</div>
+                <div><strong>Category:</strong> DATA_INTEGRITY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement persistent data storage with regular backups, transaction logging, and data recovery procedures. Consider using a database with ACID compliance for patient data.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#f97316">MAJOR</span>
+                <span class="risk-badge" style="background:#f97316">ALARP</span>
+                <span class="finding-title">Missing access control authorization checks</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-017</span>
+            </div>
+            <p class="finding-desc">While authentication is implemented, there are no authorization checks to ensure users can only access data they are permitted to see. All authenticated users appear to have full access to all patient and site data.</p>
+            <pre class="evidence">@require_auth
+def get_patient(mos_phi_patientId):</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:32</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.9.1.2, ISO 13485 Â§4.1.6</div>
+                <div><strong>Category:</strong> ACCESS_CONTROL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement role-based access control (RBAC) to restrict data access based on user roles and permissions. Add authorization checks to verify users can access specific patient or site records.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#eab308">MINOR</span>
+                <span class="risk-badge" style="background:#10b981">ACCEPTABLE</span>
+                <span class="finding-title">Missing error handling and logging</span>
+                <span class="source-badge">AI</span> <span class="cap-badge">CAP-005</span>
+            </div>
+            <p class="finding-desc">API endpoints lack comprehensive error handling and do not log exceptions or security events. This makes troubleshooting difficult and reduces visibility into system behavior for compliance monitoring.</p>
+            <pre class="evidence">mos_patient = get_patient_by_id(mos_phi_patientId)
+if mos_patient is None:
+    return jsonify({"error": "Patient not found"}), 404</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src/app.py:32</div>
+                <div><strong>Clauses:</strong> ISO 27001 Â§A.12.4.1, ISO 13485 Â§8.2.6</div>
+                <div><strong>Category:</strong> AUDIT_TRAIL</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Implement structured logging for all API requests, responses, errors, and security events. Add try-catch blocks with appropriate error handling and user-friendly error messages.</div>
+        </div>
+            </div>
+        </div>
+        <div class="template-section">
+            <div class="template-section-header">
+                <h3>Other Findings</h3>
+                <span style="font-size:12px;color:#64748b;">2 findings</span>
+            </div>
+            <div class="section-body">
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#ef4444">CRITICAL</span>
+                <span class="risk-badge" style="background:#ef4444">UNACCEPTABLE</span>
+                <span class="finding-title">PHI_DETECTED: PHI pattern detected: Patient name</span>
+                <span class="source-badge">Scanner</span> <span class="cap-badge">CAP-034</span>
+            </div>
+            <p class="finding-desc">PHI pattern detected: Patient name</p>
+            <pre class="evidence">Patient name</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src\services\patient_service.py:22</div>
+                <div><strong>Clauses:</strong> HIPAA HIPAA Â§164.312(a)(2)(iv)</div>
+                <div><strong>Category:</strong> PHI_PRIVACY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Remove or anonymize PHI. Use synthetic data for tests.</div>
+        </div>
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="severity-badge" style="background:#ef4444">CRITICAL</span>
+                <span class="risk-badge" style="background:#ef4444">UNACCEPTABLE</span>
+                <span class="finding-title">PHI_DETECTED: PHI pattern detected: SSN pattern</span>
+                <span class="source-badge">Scanner</span> <span class="cap-badge">CAP-034</span>
+            </div>
+            <p class="finding-desc">PHI pattern detected: SSN pattern</p>
+            <pre class="evidence">SSN pattern</pre>
+            <div class="finding-meta">
+                <div><strong>File:</strong> src\services\patient_service.py:23</div>
+                <div><strong>Clauses:</strong> HIPAA HIPAA Â§164.312(a)(2)(iv)</div>
+                <div><strong>Category:</strong> PHI_PRIVACY</div>
+            </div>
+            <div class="remediation"><strong>Remediation:</strong> Remove or anonymize PHI. Use synthetic data for tests.</div>
+        </div></div>
+        </div>
+
+<h2 class="section-title">Compliance Sources Consulted</h2>
+<ul style="font-size:13px;color:#475569;"><li>None</li></ul>
+
+<div class="footer">
+    <p>Generated by Atlas Compliance Agent v1.2.0 | Schema v1.0.0 | Template: iso_13485 | 73766ms</p>
+    <p>This report is machine-generated and requires authorized review before use in regulatory submissions.</p>
+</div>
+</body>
+</html>
