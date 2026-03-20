@@ -166,5 +166,7 @@ def test_audit_log_created_on_patient_operations(mos_client, mos_authHeaders):
         "last_name": "Patient",
         "site_id": mos_siteId,
     }, headers=mos_authHeaders)
-    assert len(mos_auditLog) >= 1
-    assert mos_auditLog[0]["action"] == "CREATE_PATIENT"
+    assert len(mos_auditLog) >= 2
+    mos_actions = [mos_e["action"] for mos_e in mos_auditLog]
+    assert "CREATE_SITE" in mos_actions
+    assert "CREATE_PATIENT" in mos_actions

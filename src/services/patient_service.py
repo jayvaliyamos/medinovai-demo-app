@@ -1,7 +1,8 @@
 """
 Patient CRUD service -- manages clinical trial patients.
 
-All operations are audit-logged with user context and timestamps.
+All operations are audit-logged with user context, timestamps,
+and hash-chained immutability.
 """
 
 import logging
@@ -13,7 +14,7 @@ from flask import g
 from src.models import (
     mos_patientStore,
     mos_siteStore,
-    mos_auditLog,
+    append_audit_entry,
     create_patient_record,
 )
 
@@ -23,16 +24,16 @@ mos_logger = logging.getLogger(__name__)
 
 
 def _log_audit(mos_action: str, mos_resourceId: str, mos_details: str = "") -> None:
-    """Append an entry to the in-memory audit log."""
+    """Append an immutable audit entry for a patient operation."""
     mos_userId = getattr(g, "user_role", "system")
-    mos_entry = {
+    append_audit_entry({
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "user": mos_userId,
         "action": mos_action,
+        "resource_type": "patient",
         "resource_id": mos_resourceId,
         "details": mos_details,
-    }
-    mos_auditLog.append(mos_entry)
+    })
     mos_logger.info("AUDIT: %s %s by %s", mos_action, mos_resourceId, mos_userId)
 
 
@@ -65,7 +66,6 @@ def create_patient(
         mos_siteId, mos_trialPhase,
     )
     mos_patientStore[mos_phi_patientId] = mos_newPatient
-
     mos_site["patient_count"] = mos_site.get("patient_count", 0) + 1
     _log_audit("CREATE_PATIENT", mos_phi_patientId, f"site={mos_siteId}")
     return mos_newPatient

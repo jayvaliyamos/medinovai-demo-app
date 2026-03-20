@@ -75,8 +75,8 @@ def _register_health_routes(mos_app: Flask) -> None:
         return jsonify({"status": "ok", "app": E_APP_NAME})
 
 
-def _register_patient_routes(mos_app: Flask) -> None:
-    """Register all patient-related API routes."""
+def _register_patient_list_routes(mos_app: Flask) -> None:
+    """Register patient list and get-by-id routes."""
 
     @mos_app.route("/api/patients", methods=["GET"])
     @require_auth
@@ -84,8 +84,7 @@ def _register_patient_routes(mos_app: Flask) -> None:
         mos_page = request.args.get("page", 1, type=int)
         mos_pageSize = request.args.get("page_size", 20, type=int)
         mos_allPatients = get_all_patients()
-        mos_result = paginate_list(mos_allPatients, mos_page, mos_pageSize)
-        return jsonify(mos_result)
+        return jsonify(paginate_list(mos_allPatients, mos_page, mos_pageSize))
 
     @mos_app.route("/api/patients/<mos_phi_patientId>", methods=["GET"])
     @require_auth
@@ -95,13 +94,16 @@ def _register_patient_routes(mos_app: Flask) -> None:
             return jsonify({"error": "Patient not found"}), 404
         return jsonify(mos_patient)
 
+
+def _register_patient_create_route(mos_app: Flask) -> None:
+    """Register the patient creation endpoint."""
+
     @mos_app.route("/api/patients", methods=["POST"])
     @require_auth
     @require_role(*E_WRITE_ROLES)
     def mos_addPatient():
         mos_body = request.get_json(silent=True) or {}
-        mos_required = ["first_name", "last_name", "site_id"]
-        for mos_field in mos_required:
+        for mos_field in ("first_name", "last_name", "site_id"):
             if mos_field not in mos_body:
                 return jsonify({"error": f"Missing field: {mos_field}"}), 400
 
@@ -124,6 +126,10 @@ def _register_patient_routes(mos_app: Flask) -> None:
             return jsonify({"error": "Site not found"}), 404
         mos_logger.info("Patient created: %s", mos_patient["id"])
         return jsonify(mos_patient), 201
+
+
+def _register_patient_modify_routes(mos_app: Flask) -> None:
+    """Register patient status-update and delete endpoints."""
 
     @mos_app.route("/api/patients/<mos_phi_patientId>/status", methods=["PATCH"])
     @require_auth
@@ -149,8 +155,8 @@ def _register_patient_routes(mos_app: Flask) -> None:
         return jsonify({"error": "Patient not found"}), 404
 
 
-def _register_site_routes(mos_app: Flask) -> None:
-    """Register all site-related API routes."""
+def _register_site_list_routes(mos_app: Flask) -> None:
+    """Register site list and get-by-id routes."""
 
     @mos_app.route("/api/sites", methods=["GET"])
     @require_auth
@@ -158,8 +164,7 @@ def _register_site_routes(mos_app: Flask) -> None:
         mos_page = request.args.get("page", 1, type=int)
         mos_pageSize = request.args.get("page_size", 20, type=int)
         mos_allSites = get_all_sites()
-        mos_result = paginate_list(mos_allSites, mos_page, mos_pageSize)
-        return jsonify(mos_result)
+        return jsonify(paginate_list(mos_allSites, mos_page, mos_pageSize))
 
     @mos_app.route("/api/sites/<mos_siteId>", methods=["GET"])
     @require_auth
@@ -169,13 +174,16 @@ def _register_site_routes(mos_app: Flask) -> None:
             return jsonify({"error": "Site not found"}), 404
         return jsonify(mos_site)
 
+
+def _register_site_create_route(mos_app: Flask) -> None:
+    """Register the site creation endpoint."""
+
     @mos_app.route("/api/sites", methods=["POST"])
     @require_auth
     @require_role(*E_WRITE_ROLES)
     def mos_addSite():
         mos_body = request.get_json(silent=True) or {}
-        mos_required = ["name", "principal_investigator", "location"]
-        for mos_field in mos_required:
+        for mos_field in ("name", "principal_investigator", "location"):
             if mos_field not in mos_body:
                 return jsonify({"error": f"Missing field: {mos_field}"}), 400
 
@@ -186,11 +194,13 @@ def _register_site_routes(mos_app: Flask) -> None:
         if not mos_pi:
             return jsonify({"error": "Invalid principal_investigator"}), 400
 
-        mos_site = create_site(
-            mos_siteName, mos_pi, mos_body["location"],
-        )
+        mos_site = create_site(mos_siteName, mos_pi, mos_body["location"])
         mos_logger.info("Site created: %s", mos_site["id"])
         return jsonify(mos_site), 201
+
+
+def _register_site_modify_routes(mos_app: Flask) -> None:
+    """Register site update, delete, and site-patients routes."""
 
     @mos_app.route("/api/sites/<mos_siteId>", methods=["PATCH"])
     @require_auth
@@ -234,8 +244,12 @@ def create_app() -> Flask:
     _setup_logging(mos_app)
     _register_error_handlers(mos_app)
     _register_health_routes(mos_app)
-    _register_patient_routes(mos_app)
-    _register_site_routes(mos_app)
+    _register_patient_list_routes(mos_app)
+    _register_patient_create_route(mos_app)
+    _register_patient_modify_routes(mos_app)
+    _register_site_list_routes(mos_app)
+    _register_site_create_route(mos_app)
+    _register_site_modify_routes(mos_app)
     _register_report_routes(mos_app)
     return mos_app
 
