@@ -17,7 +17,12 @@ from src.models import (
     mos_siteStore,
     append_audit_entry,
     create_patient_record,
+    encrypt_value,
+    decrypt_value,
+    E_PHI_FIELDS,
 )
+from src.utils.auth import E_VALID_ROLES
+from src.utils.helpers import validate_name, validate_id
 
 E_MAX_RETRIES = 3
 E_VALID_STATUSES = {"screening", "active", "completed", "withdrawn", "suspended"}
@@ -25,10 +30,19 @@ E_VALID_STATUSES = {"screening", "active", "completed", "withdrawn", "suspended"
 mos_logger = logging.getLogger(__name__)
 
 
+def _validated_role() -> str:
+    """Extract and validate user_role from Flask g, defaulting to 'unknown'."""
+    mos_role = getattr(g, "user_role", "unknown")
+    if mos_role not in E_VALID_ROLES and mos_role != "system":
+        mos_logger.warning("SECURITY: unexpected user_role '%s' in audit context", mos_role)
+        return "unknown"
+    return mos_role
+
+
 def _log_audit(mos_action: str, mos_resourceId: str, mos_details: str = "") -> None:
     """Append an immutable audit entry for a patient operation."""
     mos_userId = getattr(g, "user_id", "system")
-    mos_userRole = getattr(g, "user_role", "system")
+    mos_userRole = _validated_role()
     mos_clientIp = request.remote_addr if request else "unknown"
     append_audit_entry({
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -64,11 +78,17 @@ def create_patient(
     mos_siteId: str,
     mos_trialPhase: str = "Phase I",
 ) -> dict | None:
-    """Create a new patient and add them to the store."""
+    """Create a new patient with validated inputs and PHI encryption."""
+    if not validate_name(mos_phi_firstName) or not validate_name(mos_phi_lastName):
+        _log_audit("VALIDATION_FAIL", "new", "invalid name fields")
+        return None
+    if not validate_id(mos_siteId):
+        _log_audit("VALIDATION_FAIL", "new", f"invalid site_id={mos_siteId}")
+        return None
     mos_site = mos_siteStore.get(mos_siteId)
     if mos_site is None:
+        _log_audit("VALIDATION_FAIL", "new", f"site not found: {mos_siteId}")
         return None
-
     mos_phi_patientId = str(uuid.uuid4())
     mos_newPatient = create_patient_record(
         mos_phi_patientId, mos_phi_firstName, mos_phi_lastName,

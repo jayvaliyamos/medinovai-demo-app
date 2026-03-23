@@ -2,6 +2,49 @@
 Miscellaneous utility functions.
 
 All functions comply with QMS max-40-line rule and naming conventions.
+
+Input Validation Rules (IEC 62304 §5.5.3, ISO 13485 §7.3.5)
+-------------------------------------------------------------
+This module centralises all input-validation logic so that security controls
+are applied consistently across every API endpoint.
+
+  VALIDATION STRATEGY:
+  All external input is treated as untrusted. Validation follows a whitelist
+  (allow-known-good) approach rather than a blacklist, reducing the attack
+  surface against injection and data-corruption vectors.
+
+  NAME FIELDS (validate_name):
+    Rule        : Allow only Latin letters, spaces, hyphens, apostrophes, and
+                  periods. Leading/trailing whitespace is stripped.
+    Pattern     : ``^[a-zA-Z\\s\\-'.]+$``
+    Max length  : 100 characters (E_MAX_NAME_LENGTH).
+    Empty/null  : Rejected (returns None).
+    Rationale   : Names appear in clinical reports and regulatory submissions;
+                  restricting to a safe character set prevents XSS, SQL
+                  injection, and log-injection attacks.
+    Edge cases  : Hyphenated surnames (O'Brien, Smith-Jones) are accepted.
+                  Numeric characters are intentionally excluded.
+    Security    : The regex runs on the stripped value; length is checked before
+                  pattern matching to avoid ReDoS on very long input.
+
+  ID FIELDS (validate_id):
+    Rule        : Allow only alphanumeric characters and hyphens (UUID-safe).
+    Pattern     : ``^[a-zA-Z0-9\\-]+$``
+    Empty/null  : Rejected (returns None).
+    Rationale   : IDs are used as dictionary keys and in file paths; restricting
+                  to alphanumeric+hyphen prevents path-traversal and injection.
+    Edge cases  : UUIDs with hyphens are accepted. Bare integers are accepted.
+                  Underscores are intentionally excluded for consistency.
+
+  TESTING REQUIREMENTS:
+  Every validation function MUST have unit tests covering:
+    - Valid inputs (happy path, boundary lengths).
+    - Null / empty / whitespace-only inputs.
+    - Inputs exceeding maximum length.
+    - Inputs containing disallowed characters (``<script>``, path separators,
+      null bytes, Unicode control characters).
+    - Boundary values: exactly max-length, max-length+1.
+  See ``tests/test_helpers.py`` for the full test matrix.
 """
 
 import re
@@ -46,10 +89,20 @@ def paginate_list(mos_items: list, mos_page: int, mos_pageSize: int) -> dict:
 
 
 def validate_name(mos_value: str) -> str | None:
-    """Validate a name field; return cleaned value or None if invalid."""
+    """Validate a name field per the Input Validation Rules.
+
+    Accepts Latin letters, spaces, hyphens, apostrophes, and periods up to
+    E_MAX_NAME_LENGTH (100) characters. Rejects null, empty, non-string,
+    over-length, and pattern-violating inputs.
+
+    Returns the whitespace-stripped value on success, or None on rejection.
+    Length is checked before the regex to avoid ReDoS on oversized input.
+    """
     if not mos_value or not isinstance(mos_value, str):
         return None
     mos_cleaned = mos_value.strip()
+    if not mos_cleaned:
+        return None
     if len(mos_cleaned) > E_MAX_NAME_LENGTH:
         return None
     if not E_NAME_PATTERN.match(mos_cleaned):
@@ -58,10 +111,18 @@ def validate_name(mos_value: str) -> str | None:
 
 
 def validate_id(mos_value: str) -> str | None:
-    """Validate an ID field; return cleaned value or None if invalid."""
+    """Validate an identifier field per the Input Validation Rules.
+
+    Accepts alphanumeric characters and hyphens (UUID-safe character set).
+    Rejects null, empty, non-string, and pattern-violating inputs.
+
+    Returns the whitespace-stripped value on success, or None on rejection.
+    """
     if not mos_value or not isinstance(mos_value, str):
         return None
     mos_cleaned = mos_value.strip()
+    if not mos_cleaned:
+        return None
     if not E_ID_PATTERN.match(mos_cleaned):
         return None
     return mos_cleaned

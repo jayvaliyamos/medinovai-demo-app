@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 E_TEST_API_KEY = "test-key-for-ci"
 
 os.environ.setdefault("APP_API_KEY", E_TEST_API_KEY)
-os.environ.setdefault("APP_ENCRYPTION_KEY", "test-encryption-key-for-ci")
+os.environ.setdefault("APP_ENCRYPTION_KEY", "test-encryption-key-for-ci-runs-01234")
 
 from src.app import create_app
 from src.models import mos_patientStore, mos_siteStore, mos_auditLog

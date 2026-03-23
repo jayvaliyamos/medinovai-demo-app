@@ -17,16 +17,26 @@ from src.models import (
     append_audit_entry,
     create_site_record,
 )
+from src.utils.auth import E_VALID_ROLES
 
 E_SITE_NOT_FOUND = "Site not found"
 
 mos_logger = logging.getLogger(__name__)
 
 
+def _validated_role() -> str:
+    """Extract and validate user_role from Flask g, defaulting to 'unknown'."""
+    mos_role = getattr(g, "user_role", "unknown")
+    if mos_role not in E_VALID_ROLES and mos_role != "system":
+        mos_logger.warning("SECURITY: unexpected user_role '%s' in audit context", mos_role)
+        return "unknown"
+    return mos_role
+
+
 def _log_audit(mos_action: str, mos_resourceId: str, mos_details: str = "") -> None:
     """Append an immutable audit entry for a site operation."""
     mos_userId = getattr(g, "user_id", "system")
-    mos_userRole = getattr(g, "user_role", "system")
+    mos_userRole = _validated_role()
     mos_clientIp = request.remote_addr if request else "unknown"
     append_audit_entry({
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -45,12 +55,14 @@ def _log_audit(mos_action: str, mos_resourceId: str, mos_details: str = "") -> N
 
 
 def get_all_sites() -> list[dict]:
-    """Return all sites as a list."""
+    """Return all sites as a list (audit-logged for traceability)."""
+    _log_audit("SITE_ACCESS_LIST", "all", "list all sites")
     return list(mos_siteStore.values())
 
 
 def get_site_by_id(mos_siteId: str) -> dict | None:
-    """Look up a single site by its ID."""
+    """Look up a single site by its ID (audit-logged for traceability)."""
+    _log_audit("SITE_ACCESS_READ", mos_siteId, "read site record")
     return mos_siteStore.get(mos_siteId)
 
 
