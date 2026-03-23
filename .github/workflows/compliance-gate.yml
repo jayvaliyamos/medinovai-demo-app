@@ -14,7 +14,15 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: medinovai-health/Certifications/.github/actions/compliance-check@main
+      - uses: actions/setup-python@v5
         with:
-          api_url: ${{ vars.COMPLIANCE_API_URL }}
-          api_key: ${{ secrets.COMPLIANCE_API_KEY }}
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run compliance check
+        env:
+          COMPLIANCE_API_URL: ${{ vars.COMPLIANCE_API_URL }}
+          COMPLIANCE_API_KEY: ${{ secrets.COMPLIANCE_API_KEY }}
+        run: python scripts/compliance_check.py --all
