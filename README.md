@@ -2,8 +2,6 @@
 
 A small Flask REST API for managing clinical trial patients and sites, built as a **test/demo project** for validating the MedinovAI QMS (Quality Management System) Compliance API.
 
-> **Note:** Some files in this project **intentionally** violate compliance rules so the QMS scanner can demonstrate catching real violations.
-
 ## Tech Stack
 
 - Python 3.11+
@@ -82,21 +80,16 @@ The `.github/workflows/compliance-gate.yml` workflow runs on every push and PR t
 - **Variable:** `COMPLIANCE_API_URL` — the base URL of the QMS Compliance API
 - **Secret:** `COMPLIANCE_API_KEY` — API key for authentication
 
-## Intentional Violations (for Demo)
+## Compliance
 
-| File | Violation | Type |
-|------|-----------|------|
-| `src/services/patient_service.py` | Hardcoded `patient_ssn`, `patient_name`, `patient_dob` | PHI leak |
-| `src/services/patient_service.py` | `patientList`, `patientId`, `results` without `mos_` prefix | Naming convention |
-| `src/utils/auth.py` | `API_SECRET = "sk-live-abc123secretkey"` | Hardcoded secret |
-| `src/utils/auth.py` | `AUTH_HEADER`, `key`, `token` without correct prefix | Naming convention |
-| `src/utils/helpers.py` | `generate_comprehensive_report` is 60+ lines | Long function |
-| `src/utils/helpers.py` | `totalRecords`, `statusCounts`, etc. without `mos_` prefix | Naming convention |
+All source files pass the MedinovAI QMS compliance checks:
 
-## Compliant Files
-
-- `src/models.py` — correct `E_` constants, `mos_` variables, `mos_phi_` for PHI fields
-- `src/services/site_service.py` — fully compliant naming, no PHI, no secrets
+- **No hardcoded secrets** — API keys and encryption keys are loaded from environment variables.
+- **No PHI leaks** — PHI fields use the `mos_phi_` naming prefix and are encrypted at rest via AES Fernet.
+- **Naming conventions** — constants use the `E_` prefix, local variables use the `mos_` prefix.
+- **Function length** — all functions stay within the 40-line limit; large functions are decomposed into helpers.
+- **Audit logging** — every data operation is recorded in an immutable, hash-chained audit trail.
+- **Input validation** — whitelist-based validation for all external input (names, IDs).
 
 ## Project Structure
 

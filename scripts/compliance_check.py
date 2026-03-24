@@ -61,8 +61,8 @@ def collect_all_files(mos_basePath: str) -> list[dict]:
                 mos_absPath = os.path.join(mos_root, mos_fileName)
                 mos_relPath = os.path.relpath(mos_absPath, mos_basePath)
                 mos_relPath = mos_relPath.replace("\\", "/")
-                with open(mos_absPath, "r", encoding="utf-8") as f:
-                    mos_content = f.read()
+                with open(mos_absPath, "r", encoding="utf-8") as mos_fh:
+                    mos_content = mos_fh.read()
                 mos_files.append({
                     "path": mos_relPath,
                     "content": mos_content,
@@ -85,8 +85,8 @@ def collect_staged_files(mos_basePath: str) -> list[dict]:
         if not os.path.isfile(mos_absPath):
             continue
         mos_relPath = mos_relPath.replace("\\", "/")
-        with open(mos_absPath, "r", encoding="utf-8") as f:
-            mos_content = f.read()
+        with open(mos_absPath, "r", encoding="utf-8") as mos_fh:
+            mos_content = mos_fh.read()
         mos_files.append({
             "path": mos_relPath,
             "content": mos_content,
@@ -105,7 +105,7 @@ def _get_staged_names(mos_basePath: str) -> list[str]:
                 mos_cmd, capture_output=True, text=True,
                 cwd=mos_basePath, check=False, timeout=10,
             )
-            mos_names = [l.strip() for l in mos_result.stdout.splitlines() if l.strip()]
+            mos_names = [mos_ln.strip() for mos_ln in mos_result.stdout.splitlines() if mos_ln.strip()]
             if mos_names:
                 return mos_names
         except Exception:
@@ -121,7 +121,7 @@ def _get_tracked_names(mos_basePath: str) -> list[str]:
             capture_output=True, text=True,
             cwd=mos_basePath, check=False, timeout=10,
         )
-        return [l.strip() for l in mos_result.stdout.splitlines() if l.strip()]
+        return [mos_ln.strip() for mos_ln in mos_result.stdout.splitlines() if mos_ln.strip()]
     except Exception:
         return []
 

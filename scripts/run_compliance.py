@@ -26,8 +26,8 @@ def main():
     mos_fileEntries = []
     for mos_relPath in E_FILES:
         mos_absPath = os.path.join(mos_root, mos_relPath)
-        with open(mos_absPath, "r", encoding="utf-8") as f:
-            mos_content = f.read()
+        with open(mos_absPath, "r", encoding="utf-8") as mos_fh:
+            mos_content = mos_fh.read()
         mos_fileEntries.append({"path": mos_relPath, "content": mos_content})
         print(f"  Loaded {mos_relPath} ({len(mos_content)} chars)")
 
@@ -50,15 +50,15 @@ def main():
         with urllib.request.urlopen(mos_req, timeout=120) as mos_resp:
             mos_body = mos_resp.read().decode("utf-8")
             print(f"Response status: {mos_resp.status}")
-    except urllib.error.HTTPError as exc:
-        print(f"HTTP error {exc.code}: {exc.read().decode('utf-8', errors='replace')}")
+    except urllib.error.HTTPError as mos_exc:
+        print(f"HTTP error {mos_exc.code}: {mos_exc.read().decode('utf-8', errors='replace')}")
         sys.exit(1)
-    except urllib.error.URLError as exc:
-        print(f"Connection error: {exc.reason}")
+    except urllib.error.URLError as mos_exc:
+        print(f"Connection error: {mos_exc.reason}")
         sys.exit(1)
 
-    with open(E_OUTPUT_PATH, "w", encoding="utf-8") as f:
-        f.write(mos_body)
+    with open(E_OUTPUT_PATH, "w", encoding="utf-8") as mos_fh:
+        mos_fh.write(mos_body)
     print(f"\nReport saved to {os.path.abspath(E_OUTPUT_PATH)}")
 
 
